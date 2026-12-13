@@ -12,6 +12,36 @@ Versions follow [Semantic Versioning](https://semver.org/). The current version 
 - Pinned setup and acceptance prompts re-pointed from v0.3.6 to v0.3.7 at merge commit 1395e9a (tag v0.3.7 resolves to it), with a freshly computed commit-ZIP SHA-256 and the re-measured work-control length.
 - Pinned setup and acceptance prompts re-pointed from v0.3.3 (f8266ee) to v0.3.6 at merge commit 1256636 (tag v0.3.6 resolves to it), with a freshly computed commit-ZIP SHA-256. The prompts forbid the installing Bot from bumping VERSION or moving tags, so the pin is updated here in a separate post-release commit that names an already-existing commit, as in #15. v0.3.4 and v0.3.5 are not used as pin targets because v0.3.6 supersedes them; the work-control body (19,797 code points / 19,813 bytes) is unchanged since v0.3.3.
 
+## [0.3.12] - 2026-12-13
+
+Difficulty-based intake with an immutable locked brief, so that team sizing follows the real difficulty of a request's core idea instead of its length or wording. Every added line was written without personal names or handles, Bot or team names, language or time-zone specifics, instance paths or IDs.
+
+### Added
+- intake-clarify step 4a "Fill from context first": records, prior briefs, decisions.md and remembered preferences are reopened before gaps are judged; information found there is known with its source and is not asked.
+- intake-clarify step 4b "Assess difficulty independent of prompt length": one core-idea sentence and a hidden-scope expansion; eight 0–2 dimensions (domains, deliverables and dependencies, external effects, unknowns, review need, duration and recurrence, cost of error, hidden scope) with one short reason each; bands low 0–3, medium 4–7, high 8–16 as starting values; hard triggers that rule out tier 0; a note on parallelizable or sequential work; a length check so that length and detail never raise or lower the score by themselves.
+- intake-clarify step 4c "Gap checklist": ten checklist items marked known, assumed (with default) or material gap; an item is material only when a different answer would change tier, acceptance, access, timing or authority, the cost of a wrong assumption exceeds the cost of asking, and the answer is not in context.
+- intake-clarify step 5a "Lock the brief": a versioned brief file briefs/<task-id>/brief-v<N>.md with path, version and sha256 recorded in decisions.md; lock state, lock time and the user's quoted confirmation stay in decisions.md and work-queue.md. A medium/high or hard-trigger brief is locked only on the user's explicit confirmation; silence never locks; a default is only proposed. A low score with no hard trigger and no material gap uses a light lock without a confirmation card.
+- intake-clarify step 5b "Change after lock": a change to outcome, scope, acceptance, approval boundary or recurrence creates brief v(N+1) and asks for re-lock; the prior file is kept and marked superseded in decisions.md and work-queue.md. Minor details go to a separate append-only briefs/<task-id>/brief-v<N>.notes.md, so the locked brief and its sha256 never change; the notes file's sha256 is recorded in decisions.md.
+- work-control step 10: a separate intake state (drafting, clarifying, light-lock, locked or re-lock-pending); a task in drafting or clarifying is not ready for dispatch.
+
+### Changed
+- intake-clarify "When to use", step 5 (question decision and budget: at most three questions per round and two rounds, each question with its stated default, "continue with defaults" where a default is allowed, a dismissed card treated as a decline, "decide yourself" locks only reversible, effect-free items), step 6 (before the lock, preparation is read-only: no Bot creation, dispatch, handoff package or external action), step 7 (after the lock, new messages only through 5b), step 8 (the locked brief is returned to scope-guard, work-control and route-and-dispatch only after the lock), validation and return fields (brief version, lock state, path, sha256, difficulty band), and the approval rule (a clarification answer or a locked brief is not approval for an external action).
+- route-and-dispatch step 3: the tier is established only from the locked brief; tier 2 also for a high difficulty score on parallelizable work; tier 1 for high-score work that is strictly sequential in one domain; borderline choices take the lower tier with an escalation condition; the tier and its reason go to a separate brief-v<N>.tier.md and decisions.md, never into the locked brief. Steps 3 and 5: tier 0 requires a low difficulty score and no hard trigger on the locked brief.
+- scope-guard: reads the locked brief with its version and sha256; a cut that would change locked scope or acceptance needs the user's decision and a re-lock.
+- work-control step 2: queue fields include brief version, lock state and sha256 from intake-clarify.
+- team-prompting step 6: every tier 1 brief and handoff package cites the locked brief path, version and sha256; a prompt that adds scope beyond the locked brief is a defect.
+- lead-handoff package: the task and revision field carries the locked brief path, version and sha256.
+- Root description: task-scoped clarification of material gaps, with stated defaults and a small question budget, is not a setup questionnaire; difficulty is judged from the core idea, never from the prompt's length or detail; a task is handled by Root itself only when its locked brief has a low difficulty score, no hard trigger, one deliverable, no external effects and roughly ten minutes of work; the accepted scope is the brief locked with the user through intake-clarify, and the tier is chosen only after the lock. User overlay text is unchanged. descriptions/root-agent.md kept identical.
+- SETUP-INSTRUCTIONS regenerated from the sources.
+
+### Notes
+- Installed Bots need a separate, user-approved skill and profile update to pick these changes up; this release changes only the source template.
+- New text alone does not prove changed behavior. The dry-run intake scenarios were simulated against the skill text; live cases in Grok Bot stay NOT RUN.
+- The canonical work-control body changes with steps 2 and 10; its re-measured length is recorded with the pinned prompts in the follow-up commit.
+
+### Repository maintenance
+- The pinned setup and acceptance prompts still point at v0.3.11; they are re-pointed in a separate follow-up commit once the v0.3.12 merge commit exists.
+
 ## [0.3.11] - 2026-11-15
 
 Generic safeguards so that every current and future team is wired into Root's records the same way. Every added line was written without personal names or handles, Bot or team names, language or time-zone specifics, instance paths or IDs.
