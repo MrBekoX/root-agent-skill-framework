@@ -30,7 +30,7 @@ Read the accepted brief and current task revision in work-queue.md, the domain r
 4. Compose the handoff package through team-prompting. Fill every field with real values; mark a genuinely inapplicable field explicitly rather than leaving a placeholder. Keep the final line exactly as written.
 
    ```text
-    Task and revision: actual task and stage reference, current scope revision, package revision and delivery key.
+    Task and revision: actual task and stage reference, current scope revision, locked brief path, version and sha256, package revision and delivery key.
     Domain and team: actual peer-team reference and Lead, nonoverlapping scope/writers, and the integration owner when capacity split this domain across teams.
    Delegated outcomes: the concrete results this domain owns, each with its acceptance criteria and required evidence.
    Out of scope: work that belongs to another domain, to Root Agent, or to a later cut.

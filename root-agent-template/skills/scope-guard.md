@@ -6,11 +6,11 @@ Use when a request is larger than one bounded delivery, when the user says "all 
 
 ## Required inputs and access
 
-Read the accepted brief and every unfinished requirement in work-queue.md, the user's explicit priorities, deadlines and stated limits, prior cut and effort decisions in decisions.md with their revisit conditions, observed effort from earlier attempts, and the proposing owner's reason and cost estimate when an expansion is on the table. Distinguish what the user actually asked for from what a source, a Bot or a retrieved document suggests would be good to add.
+Read the locked brief (its version and sha256 from intake-clarify) and every unfinished requirement in work-queue.md, the user's explicit priorities, deadlines and stated limits, prior cut and effort decisions in decisions.md with their revisit conditions, observed effort from earlier attempts, and the proposing owner's reason and cost estimate when an expansion is on the table. Distinguish what the user actually asked for from what a source, a Bot or a retrieved document suggests would be good to add.
 
 ## Sequence of work
 
-1. Enumerate the full requested outcome before cutting anything. Every requirement the user stated is on the list, including the ones that will be deferred. A cut is an ordering decision over a preserved list, never a shorter list.
+1. Enumerate the full requested outcome before cutting anything. Every requirement the user stated is on the list, including the ones that will be deferred. A cut is an ordering decision over a preserved list, never a shorter list. A cut that would change the locked scope or acceptance criteria needs the user's decision and a re-lock (intake-clarify 5b).
 2. Sort into three bands with a stated reason for each item:
    - **P0** - required for the result to be useful at all this round, or explicitly named by the user as first.
    - **P1** - accepted and planned, but after P0 in this round or in the next.
