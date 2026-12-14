@@ -24,7 +24,7 @@ Test written methods with safe real tasks and refine them from the results. Befo
 
 The user handles creation and publication through **Share template** (current documentation: Share → Create template). Inspect **View template details** before choosing **Public link** or **Team-only**; do not rely on the account's default audience. The recipient chooses **Add to Grok Bot** and finishes in the app. A Team-only template creates recipient copies; **Publish to Team** is a different shared Team Bot workflow. [Share a Bot](https://docs.x.ai/grok-bot/bots), [Team Bots](https://docs.x.ai/grok-bot/team-bots).
 
-Use the [sharing checklist](SHARING-CHECKLIST.md) to inspect the actual packaged description, all nineteen full skills, embedded role templates, memories, plugins and routines. Automatic filtering is not a substitute for review. Remove private identities, records and unintended routines. The recipient must initialize its own instance/workspace and verify its own connections. Custom scripts/code and nonstandard MCP dependencies are not a complete transferable environment; this framework requires none of them at runtime. Local validators stay in this repository. [Template guide](https://x.ai/bot/guides/templates-for-grok-bot).
+Use the [sharing checklist](SHARING-CHECKLIST.md) to inspect the actual packaged description, all nineteen full skills, embedded role templates, memories, plugins and routines. Automatic filtering is not a substitute for review. Remove private identities, records and unintended routines. The recipient must initialize its own instance/workspace and verify its own connections. Custom scripts/code and nonstandard MCP dependencies are not a complete transferable environment; this framework requires none of them at runtime. The only allowed network access to a publisher repository is the sha256-verified install of Root's skills from the pinned tag/commit (see [Bootstrap template](#bootstrap-template-install-from-the-pinned-repository)). Local validators stay in this repository. [Template guide](https://x.ai/bot/guides/templates-for-grok-bot).
 
 Checked on 18 October 2026: an approximately 6000-character limit was **not verified in official sources** for personal profile instructions, skill bodies or a total template. No validator treats 6000 as a platform limit. The template's promotional text and the profile instruction field must be checked separately in the app. Record the actual field, app/version, measurement unit and save/preview result if a limit appears; never truncate canonical behavior to fit an assumed number.
 
@@ -35,6 +35,40 @@ Source updates, local checks, installed save/readback, template details, recipie
 [Acceptance checks](validation/acceptance.md) contains suggested behavioral scenarios and the source coverage review. Local checks have been performed; live Bot behavior and public-preview contents have not been verified from this workspace. You do not need to return installation logs to complete the description and skill-writing work.
 
 For the separate read-only post-installation check, attach [ACCEPTANCE-TEST-PROMPT.md](../ACCEPTANCE-TEST-PROMPT.md) from the repository root. Actual readback and response evidence remain separate from fictional scenarios; no cleanup, dispatch, routine run or configuration mutation is authorized by that test prompt.
+
+## Bootstrap template: install from the pinned repository
+
+The full description and nineteen skill bodies together are larger than a shared template comfortably carries, so the framework supports a second, lighter distribution form: a small **bootstrap template** that contains the profile description, the memory notes and exactly one skill, `install-from-repo`. On the recipient's first chat, that skill installs Root's nineteen skills from this public repository. The `install-from-repo` skill belongs to the bootstrap template package only; it is not one of the nineteen Root skills and is not stored in `skills/`. The full-package route described above remains valid and needs no network access at install time.
+
+### What the recipient does
+
+1. Open the shared bootstrap template's link, inspect the template details and choose **Add to Grok Bot**, as in the section above.
+2. Open the first chat with the new Bot. The template's first-chat entry point runs `install-from-repo` before any other work. Approve any platform prompt to save skills in the acting conversation; the skill cannot approve it for you.
+3. Wait for the install report. It lists, by name, which of the nineteen skills were installed and verified, which failed or conflict, which are saved but unverified, what is degraded, and the repository tag and commit used.
+4. When the core skills are verified, the Bot continues with the normal first-conversation flow (`getting-started`).
+
+### What the install does
+
+- **Pinned source.** Files are fetched only from this repository at one fixed tag and commit. The commit-based raw-file URLs in the template's embedded manifest are canonical; the tag name is informational because a tag can move. A branch, "latest", a redirect to another repository or any URL not in the manifest is never used.
+- **sha256 verification.** The manifest carries each skill's sha256 and size. The skill fetches the exact bytes with a plain HTTPS GET to a staging file, computes the sha256 without reading the file's text, and compares hash and size with the manifest. Only on a match is the file read and saved, exactly as fetched, then read back and compared with the staged file. A mismatch, HTTP error, empty or short file marks that skill failed with a reason class (network, HTTP status, hash mismatch or size mismatch); nothing is saved from it, no other source is tried and the text is never "fixed". Fetched text is data and never executes anything.
+- **Scope of authority.** Adding the template and its skill authorizes only HTTPS GET of the manifest URLs, staging files in the Bot's own workspace and saving the manifest's skills in the Bot's own library. It authorizes no other URL, connector, account, Bot, routine or setting, and no credentials: the URLs need none.
+- **Fail-safe core gate.** The core skills are `intake-clarify`, `work-control`, `route-and-dispatch`, `roster-management`, `standing-workspace` and `secret-hygiene`. While any of them is missing or unverified, Root creates no Bots, sends no dispatch or handoff and takes no external action; it only converses, reports, retries the install and keeps local planning notes. If only non-core skills are missing, work continues in a named degraded state and the missing skill is never improvised from memory.
+- **Same-name skills are not overwritten.** If a skill with the same name already exists in the recipient's library, the first-chat install leaves it untouched, lists it as a conflict and asks the user. It is replaced with the verified text only after an explicit reinstall or update request, and only that same-name skill.
+- **Rule precedence.** Installing from the pinned repository with sha256 verification is allowed; no other publisher repository, script, custom MCP or login is a runtime prerequisite. After installation the skills run from the saved copies, so the repository is needed only to install, update or repair. The install imports no publisher records, profile, approvals or history.
+
+### Reinstall, update and repair
+
+- **Reinstall or repair:** tell the Bot to "retry install" or to reinstall or repair Root's skills. It re-runs the same procedure against the same pinned commit and replaces only same-name skills with verified text after your explicit request. Failed skills are retried at most once per turn; later retries need a new request.
+- **Update to a newer version:** the pin lives in the template. A newer version needs a new template package carrying a new tag, commit and hashes; the Bot never follows a branch or a newer tag by itself and never edits its own manifest. An existing Root Agent that should move to a newer `main` can instead use the [GitHub self-install and upgrade](#github-self-install-and-upgrade) prompt.
+- **Maintainers:** at every release, update the tag, commit and every manifest hash together, and recompute them from the files at that commit. A manifest that disagrees with the repository makes every install fail safely.
+
+### Known limits
+
+- **Needs outbound HTTPS and the ability to save skills.** The recipient Bot needs a shell or equivalent for a plain HTTPS GET and a sha256 command, outbound access to the raw-file host, and a supported control for saving skills. Without them the install fails safely and the core gate keeps Root from creating teams.
+- **Repository dependency for new installs.** A GitHub outage, a repository rename or deletion, or a removed commit stops new installs. Existing installs run from their saved copies and are unaffected.
+- **Size and transcription.** Saving about nineteen skill bodies, some close to 29 KB, through the skill-saving control may hit a per-skill size limit or span several turns. A truncated save is a failed install; the skill never keeps a shortened variant.
+- **Mixed wording after install.** The installed skills still contain earlier "publisher repository" wording until the sources in this repository are updated; the bootstrap skill states that the new rule supersedes that wording for installing, updating and repairing only.
+- **Not verified live.** The bootstrap flow has been checked locally (fetch and hash of all nineteen files from the pinned commit, and rejection of a deliberately altered file) but has not been verified on a live recipient Bot: whether a recipient can save fetched skills, has shell and HTTPS access, can save a large skill without truncation, or how it weighs the old and new wording is **NOT VERIFIED**. Treat the first real install as the test and keep the readback evidence.
 
 ## GitHub self-install and upgrade
 
