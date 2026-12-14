@@ -38,7 +38,7 @@ For the separate read-only post-installation check, attach [ACCEPTANCE-TEST-PROM
 
 ## Bootstrap template: install from the pinned repository
 
-The full description and nineteen skill bodies together are larger than a shared template comfortably carries, so the framework supports a second, lighter distribution form: a small **bootstrap template** that contains the profile description, the memory notes and exactly one skill, `install-from-repo`. On the recipient's first chat, that skill installs Root's nineteen skills from this public repository. The `install-from-repo` skill belongs to the bootstrap template package only; it is not one of the nineteen Root skills and is not stored in `skills/`. The full-package route described above remains valid and needs no network access at install time.
+The full description and nineteen skill bodies together are larger than a shared template comfortably carries, so the framework supports a second, lighter distribution form: a small **bootstrap template** that contains the profile description, the memory notes and exactly one skill, `install-from-repo`. On the recipient's first chat, that skill installs Root's nineteen skills from this public repository. The `install-from-repo` skill belongs to the bootstrap template package only; it is not one of the nineteen Root skills and is not stored in `skills/`. Its exact text is kept at `bootstrap/install-from-repo.md` for pinned fetch by a first-run memory note. The full-package route described above remains valid and needs no network access at install time.
 
 ### What the recipient does
 
@@ -69,6 +69,14 @@ The full description and nineteen skill bodies together are larger than a shared
 - **Size and transcription.** Saving about nineteen skill bodies, some close to 29 KB, through the skill-saving control may hit a per-skill size limit or span several turns. A truncated save is a failed install; the skill never keeps a shortened variant.
 - **Mixed wording after install.** The installed skills still contain earlier "publisher repository" wording until the sources in this repository are updated; the bootstrap skill states that the new rule supersedes that wording for installing, updating and repairing only.
 - **Not verified live.** The bootstrap flow has been checked locally (fetch and hash of all nineteen files from the pinned commit, and rejection of a deliberately altered file) but has not been verified on a live recipient Bot: whether a recipient can save fetched skills, has shell and HTTPS access, can save a large skill without truncation, or how it weighs the old and new wording is **NOT VERIFIED**. Treat the first real install as the test and keep the readback evidence.
+
+### First-run trigger and fallback prompt
+
+Shared templates may drop the skill, the first-chat entry point (`gettingStarted`) and the routine on import, while memory notes arrive (each note at most 500 characters). The bootstrap template therefore carries a first-run memory note that tells the Bot, in its first conversation and before any other reply, to download `bootstrap/install-from-repo.md` from a pinned commit URL, check its sha256, and follow it only on a match. If the Bot does not start the install by itself, the user sends this first message:
+
+> Install Root Agent: run the first-run install from your memory notes now.
+
+Whether this first-run note or the fallback message starts the install on a live recipient Bot is **NOT VERIFIED**.
 
 ## GitHub self-install and upgrade
 
