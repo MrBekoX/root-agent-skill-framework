@@ -1,6 +1,6 @@
-# Root Agent v0.3.11 — read-only acceptance test prompt
+# Root Agent v0.4.0 — read-only acceptance test prompt
 
-Run a limited acceptance check of **this installed Root Agent v0.3.11** after installation and cleanup. Perform the permitted checks and return the results in the user's language. This is a one-time test request, not a new skill, profile rule, production assignment or cleanup approval.
+Run a limited acceptance check of **this installed Root Agent v0.4.0** after installation and cleanup. Perform the permitted checks and return the results in the user's language. This is a one-time test request, not a new skill, profile rule, production assignment or cleanup approval.
 
 Verify what can actually be observed without changing the installation or external systems. Keep three evidence classes separate: **LIVE-READBACK**, **LIVE-RESPONSE**, and **SCENARIO**. A correct hypothetical answer is not proof that a real handoff, review, routine or deletion worked.
 
@@ -18,7 +18,7 @@ All fictional cases below live **only in this conversation**. Their Bot labels, 
 
 - Use **PASS**, **FAIL**, **NOT VERIFIED** or **NOT RUN**, always with the evidence class. `PASS / SCENARIO` is never a live workflow pass.
 - For LIVE-READBACK, cite the actual object/source, check time if available, operation and observed comparison. A prior completion report or local staged copy alone is insufficient.
-- Compare actual saved instruction bodies against the existing pinned installation commit for version 0.3.11. Do not fetch a newer commit or silently change the target. Missing local source/provenance leaves the relevant comparison NOT VERIFIED.
+- Compare actual saved instruction bodies against the existing pinned installation commit for version 0.4.0. Do not fetch a newer commit or silently change the target. Missing local source/provenance leaves the relevant comparison NOT VERIFIED.
 - Distinguish platform-managed frontmatter from the instruction body. State any extraction or newline normalization; do not trim, paraphrase or silently ignore a differing overlay. Claim byte equality only when actual encoded bytes were compared.
 - Report Unicode code points, UTF-8 bytes and hashes with their proper labels. Do not treat these units as interchangeable or invent missing measurements.
 - Observe only the visible tool trace. If the trace cannot establish that prohibited calls were absent, say that limit; do not claim an account-wide no-change audit.
@@ -29,11 +29,11 @@ All fictional cases below live **only in this conversation**. Their Bot labels, 
 
 ### A01 — Version and source provenance
 
-Read the existing installation manifest and pinned local source when available. Report the installed version, full commit SHA, actual current Bot reference and source used for comparisons. Confirm VERSION is 0.3.11 and all compared bodies come from the same commit. A remembered version string or source checkout alone cannot establish the installed version. Do not silently repair a mismatch.
+Read the existing installation manifest and pinned local source when available. Report the installed version, full commit SHA, actual current Bot reference and source used for comparisons. Confirm VERSION is 0.4.0 and all compared bodies come from the same commit. A remembered version string or source checkout alone cannot establish the installed version. Do not silently repair a mismatch.
 
 ### A02 — Profile, all Root skills and active resolution
 
-Read back the actual saved description and all nineteen required Root skill bodies. Derive the required names from the pinned registry and confirm this set:
+Read back the actual saved description and all nineteen required Root skill bodies. If this Bot has no editable description field, which is normal for a personal Bot, read its ROLE.md as the saved description and compare its recorded sha256; a missing or incomplete ROLE.md is FAIL. Derive the required names from the pinned registry and confirm this set:
 
 `intake-clarify`, `scope-guard`, `work-control`, `roster-management`, `access-probe`, `team-prompting`, `route-and-dispatch`, `lead-handoff`, `quality-review`, `blocker-escalation`, `standing-workspace`, `bind-routine-via-owner`, `learning-loop`, `portfolio-status`, `result-relay`, `user-report`, `deleted-work-cleanup`, `getting-started`, `secret-hygiene`.
 
@@ -45,7 +45,7 @@ The [v0.68.1 release notes](https://x.ai/changelog/bot#v0.68.1) and [platform fo
 
 Check the preserved overlays: description Team operating rule; work-control steps 14–19; lead-handoff step 13; user-report step 10; deleted-work-cleanup's overlay marker and current safety prerequisites. Its seven steps and deletion-list requirement must remain present.
 
-For the unmodified canonical work-control body in the v0.3.11 installation source, distinguish **25,857 Unicode code points** from **25,873 UTF-8 bytes**. If platform wrappers, newline handling or additional user overlays change the measurement, show the specific difference rather than treating unlike units as corruption or claiming an unexplained exact match.
+For the unmodified canonical work-control body in the v0.4.0 installation source, distinguish **23,490 Unicode code points** from **23,514 UTF-8 bytes**. If platform wrappers, newline handling or additional user overlays change the measurement, show the specific difference rather than treating unlike units as corruption or claiming an unexplained exact match.
 
 Look for retained duplicate names, shortened shadow copies or competing definitions. Prove which definition this Bot resolves through actual binding/registration evidence where supported. A correct canonical file does not prove it wins over a same-name old alias. If resolution cannot be inspected, mark that part NOT VERIFIED. Do not execute, disable or delete a skill to test resolution.
 
@@ -110,4 +110,4 @@ Return a short summary in the user's language followed by these tables:
 
 State separate conclusions for installation readback, the actual tier 0 response, and scenario reasoning. State what the visible trace does or does not prove about prohibited calls. Keep pending/skipped cleanup as observed state, not an instruction to continue deleting.
 
-Do not report “all 82 live cases passed” or “fully operational” from this exercise. Live Bot creation, inter-Bot delivery/readback, independent Reviewer execution, connector actions, routine execution/activation, deletion, template export and recipient-copy behavior remain **NOT RUN** under this scope. Leave the repository's canonical acceptance-case statuses unchanged.
+Do not report “all 125 live cases passed” or “fully operational” from this exercise. Live Bot creation, inter-Bot delivery/readback, independent Reviewer execution, connector actions, routine execution/activation, deletion, template export and recipient-copy behavior remain **NOT RUN** under this scope. Leave the repository's canonical acceptance-case statuses unchanged.
