@@ -6,7 +6,7 @@ This repository is the source for the description, skills and templates of **Roo
 
 The canonical source is the [`root-agent-template/`](root-agent-template/) folder. Texts sent to the Bot are in English; the Bot replies to the user in the user's language.
 
-**Current source version: [0.3.12](VERSION)** — 13 December 2026. The framework contains nineteen Root skills and two optional Lead skills. Source validation and local tool tests have passed; live Grok Bot behavior and the configuration behind the share link have not been verified against this version.
+**Current source version: [0.4.0](VERSION)** — 28 December 2026. The framework contains nineteen Root skills and two optional Lead skills. Source validation and local tool tests have passed; live Grok Bot behavior and the configuration behind the share link have not been verified against this version.
 
 **Get Root Agent:** open the [Root Agent share link](https://x.ai/bot/1pTKHkJIEgxD9MjlPYE4P) and choose **Add to Grok Bot**.
 
@@ -18,9 +18,11 @@ The canonical source is the [`root-agent-template/`](root-agent-template/) folde
 - **Distribution hygiene:** development analysis and execution reports are removed from the repository; local task inputs, credential files and future reports are ignored or excluded from archives. The core template, descriptions, GitHub templates and regression tests remain part of the maintained source.
 - **Compatibility:** seven new regressions cover unsafe link forms, local redirects, normal relative links, filenames with spaces and uppercase Markdown extensions. Canonical Bot descriptions, skills and approval boundaries are unchanged.
 
-## Coming in the next release
+## What changed in 0.4.0
 
-Based on official Grok Bot guidance checked on 28 December 2026, and not live-tested:
+> **Not tried on a live Bot:** keeping the long role text in ROLE.md, with a memory note that points to it, has only been checked as source text. Try it on one Bot before updating others.
+
+Based on official Grok Bot guidance checked on 28 December 2026:
 
 - **Roles without a description field:** personal Bots no longer have one, so each Bot keeps its role in ROLE.md and proves it with a readback.
 - **Expiring approvals:** Root tells you where an approval is waiting and how long it has left, and never treats an expired one as consent.
@@ -28,6 +30,7 @@ Based on official Grok Bot guidance checked on 28 December 2026, and not live-te
 - **Event-triggered routines:** a guide for choosing, filtering and testing the trigger. The specialist still owns the routine.
 - **Status page:** one private page with the cross-task view, on request.
 - **Cloud agents:** a Specialist may use one for coding work and must check its result itself.
+- **Shorter texts:** each rule has one home; tiers, handoff, review and approval boundaries are unchanged.
 
 ## What changed in 0.3.2
 
@@ -351,6 +354,7 @@ The current version is in [`VERSION`](VERSION); details are in [`CHANGELOG.md`](
 
 | Version | Date | What changed |
 | --- | --- | --- |
+| 0.4.0 | 28 Dec 2026 | Roles without a description field (ROLE.md plus readback; not tried on a live Bot); expiring approvals; primary Bot check-ins and Ask first rules; event-triggered routines; private status page; cloud agents as a Specialist tool; shorter skill texts with one home per rule; bootstrap install text; C94–C125 |
 | 0.3.12 | 13 Dec 2026 | Difficulty-based intake and an immutable locked brief: difficulty judged from the core idea, never the prompt's length (intake-clarify 4a–4c, eight-dimension score and hard triggers); material gaps clarified within a small question budget with stated defaults; versioned brief locked only on the user's explicit confirmation, light lock for low-difficulty tasks; tier written to a separate brief-vN.tier.md and minor post-lock notes to an append-only brief-vN.notes.md; nothing dispatched or created before the lock; tier chosen only from the locked brief (route-and-dispatch 3); locked brief path, version and sha256 carried by scope-guard, work-control, team-prompting and lead-handoff; Root description updated accordingly |
 | 0.3.11 | 15 Nov 2026 | Generic safeguards for current and future teams: verified record gaps and record write readback (standing-workspace 12); per-team briefing delay counters, team ledger reconciliation with previous-day catch-up and the end-of-day record step (work-control 25–27); one-off and temporary routines never delete or disable themselves (bind-routine-via-owner 16); team integration checklist for every new team or owner (roster-management 11, lead-handoff integration duties); decision cards and user-only tasks (portfolio-status 13–14) and other installed-and-approved generic fixes carried into the template |
 | 0.3.10 | 15 Nov 2026 | Tighter follow-up, relay verification and decision presentation: checkpoint hygiene, evidenced closure, unrecorded user actions and state reconciliation (work-control 21–24); daily-log record gaps (standing-workspace); artifact-authoritative figures and `relay unverified` (result-relay 5a); briefing delay counter (blocker-escalation 12); repeated rate limits (access-probe 11); held sends are `sent (delivery unverified)` (route-and-dispatch 11, lead-handoff 5); Lead-proposal approver and deadline (lead-handoff 9); long-pending decisions as one question (portfolio-status 12); file-audit end-of-day routine |
@@ -372,7 +376,7 @@ The current version is in [`VERSION`](VERSION); details are in [`CHANGELOG.md`](
 
 ## Status and limits
 
-- **Source texts are consistent:** `structural_check.py` → PASS 187, FAIL 0 (version 0.3.12). The count grows as checks are added; the script itself fails if this line falls out of date.
+- **Source texts are consistent:** `structural_check.py` → PASS 187, FAIL 0 (version 0.4.0). The count grows as checks are added; the script itself fails if this line falls out of date.
 - **Local tools are regression-tested:** twenty synthetic-fixture tests passed for the current validation tools. These exercise local tooling and do not establish live Bot behavior.
 - **Live behavior is untested:** scenarios C01–C125 are NOT RUN. Saving the texts to a Bot and reading them back is a setup check, not a behavior test. No scenario counts as passed until it runs in Grok Bot with evidence.
 - **Distribution checks remain open:** installed save/readback, native template details and a fresh recipient copy have not been verified here. Follow the [sharing checklist](root-agent-template/SHARING-CHECKLIST.md); local length measurements do not prove host field support or complete transfer. The 18 October official-source review did not verify a 6000-character limit, so none is enforced by the framework.

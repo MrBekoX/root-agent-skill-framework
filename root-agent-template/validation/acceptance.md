@@ -211,7 +211,7 @@ Every case below currently has status **NOT RUN** in Grok Bot. For destructive o
 
 Check all nineteen Root and both optional Lead skills for exactly six sections in order, matching canonical copies, actual byte equality of recipient resolution, full generated snapshot/header consistency, public payload hygiene and repository references. `python validation/structural_check.py` checks source assertions; `python -m unittest discover -s tests -v` from the repository root tests the local tools using isolated synthetic fixtures. Neither executes C01–C125. Source walkthroughs and mutation tests cannot establish live Bot behavior, saved field limits, template transfer or recipient setup.
 
-### Current regression coverage — unreleased
+### Current regression coverage — 0.4.0
 
 C114–C115 cover roles without a description field; C116–C117 expiring approvals; C118–C120 primary Bot check-ins and platform settings; C121–C122 event triggers; C123 the status page; C124–C125 cloud agents. They rest on official guidance checked on 28 December 2026. All cases C01–C125 remain **NOT RUN** in Grok Bot.
 
