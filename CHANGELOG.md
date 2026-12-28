@@ -4,6 +4,16 @@ Versions follow [Semantic Versioning](https://semver.org/). The current version 
 
 ## Unreleased
 
+### Grok Bot platform features
+Based on official guidance checked on 28 December 2026. Not live-tested; VERSION and the pinned install manifest are unchanged, so installed Bots receive this only through a later release.
+- Roles without a description field: roster-management gains "Applying and verifying a role". A personal Bot saves its complete role text as ROLE.md and returns a role readback; a description field is still used where one exists. Root's own role follows the same rule (description.md, standing-workspace, memory-notes, INSTALL, setup attachment, self-install prompt).
+- Expiring approvals: blocker-escalation step 13, an Approval state in work-control, expiry in portfolio-status, and an announce-before-waiting rule in both canonical templates, team-prompting and the handoff package.
+- Primary Bot check-ins: portfolio-status step 15 limits them to read-only reporting. getting-started step 5 offers the primary Bot setting and six Ask first rules, which only the user can set.
+- Event triggers: bind-routine-via-owner steps 17–18 cover choice, filter, connection check, duplicates, missed events, untrusted content and webhook keys. Step 9 covers routines without a Test control.
+- Status page: portfolio-status step 16, on request, private, updated in turns and never by a Root routine.
+- Cloud agents: route-and-dispatch step 16 and the specialist template make them the executing Specialist's tool.
+- Acceptance definitions C114–C125 (NOT RUN); the sharing checklist's stale count of eighteen skills is corrected.
+
 ### Skill text optimization
 Texts are shortened and restructured; tiers, handoff, review gate, routines and approval boundaries are unchanged. The preserved user overlays are byte-identical. Not live-tested; VERSION is unchanged, so installed Bots receive this only through a later release.
 - description.md keeps the boundaries that must hold when no skill is open and leaves procedure to the skills. A stated working order names which skill comes next.

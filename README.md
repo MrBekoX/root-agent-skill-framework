@@ -18,6 +18,17 @@ The canonical source is the [`root-agent-template/`](root-agent-template/) folde
 - **Distribution hygiene:** development analysis and execution reports are removed from the repository; local task inputs, credential files and future reports are ignored or excluded from archives. The core template, descriptions, GitHub templates and regression tests remain part of the maintained source.
 - **Compatibility:** seven new regressions cover unsafe link forms, local redirects, normal relative links, filenames with spaces and uppercase Markdown extensions. Canonical Bot descriptions, skills and approval boundaries are unchanged.
 
+## Coming in the next release
+
+Based on official Grok Bot guidance checked on 28 December 2026, and not live-tested:
+
+- **Roles without a description field:** personal Bots no longer have one, so each Bot keeps its role in ROLE.md and proves it with a readback.
+- **Expiring approvals:** Root tells you where an approval is waiting and how long it has left, and never treats an expired one as consent.
+- **Primary Bot and Ask first rules:** onboarding offers ready-to-paste texts; you make the settings yourself.
+- **Event-triggered routines:** a guide for choosing, filtering and testing the trigger. The specialist still owns the routine.
+- **Status page:** one private page with the cross-task view, on request.
+- **Cloud agents:** a Specialist may use one for coding work and must check its result itself.
+
 ## What changed in 0.3.2
 
 - **Onboarding and tiers:** clear tasks start immediately under existing scoped authority. Tier selection accounts for independent review before allowing the short tier 0 exception; local and unready work do not require invented dispatch records.
@@ -274,7 +285,7 @@ root-agent-template/            Canonical description, skill and role sources
   validation/
     structural_check.py         Source consistency checks
     generate_setup.py           Generator for SETUP-INSTRUCTIONS.md
-    acceptance.md               Behavior scenarios (C01–C113)
+    acceptance.md               Behavior scenarios (C01–C125)
 lead-template/                  Optional skill pack for Lead Bots
 descriptions/                   Versioned copies of Bot descriptions
 tests/                          Local validation-tool regression tests
@@ -361,9 +372,9 @@ The current version is in [`VERSION`](VERSION); details are in [`CHANGELOG.md`](
 
 ## Status and limits
 
-- **Source texts are consistent:** `structural_check.py` → PASS 177, FAIL 0 (version 0.3.12). The count grows as checks are added; the script itself fails if this line falls out of date.
+- **Source texts are consistent:** `structural_check.py` → PASS 187, FAIL 0 (version 0.3.12). The count grows as checks are added; the script itself fails if this line falls out of date.
 - **Local tools are regression-tested:** twenty synthetic-fixture tests passed for the current validation tools. These exercise local tooling and do not establish live Bot behavior.
-- **Live behavior is untested:** scenarios C01–C113 are NOT RUN. Saving the texts to a Bot and reading them back is a setup check, not a behavior test. No scenario counts as passed until it runs in Grok Bot with evidence.
+- **Live behavior is untested:** scenarios C01–C125 are NOT RUN. Saving the texts to a Bot and reading them back is a setup check, not a behavior test. No scenario counts as passed until it runs in Grok Bot with evidence.
 - **Distribution checks remain open:** installed save/readback, native template details and a fresh recipient copy have not been verified here. Follow the [sharing checklist](root-agent-template/SHARING-CHECKLIST.md); local length measurements do not prove host field support or complete transfer. The 18 October official-source review did not verify a 6000-character limit, so none is enforced by the framework.
 
 ---

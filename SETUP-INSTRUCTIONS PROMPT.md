@@ -56,7 +56,7 @@ Update existing matching Root skill definitions in place where their ownership a
 
 Save every required Root skill with its exact canonical name and complete body, including embedded forms and templates. Verify actual registration and availability to this Bot; use enable controls if the platform exposes them, without treating their absence alone as failed availability. Do not create abbreviated, summary-only or version-suffixed substitute methods.
 
-Apply the complete canonical Root Agent description to this existing Bot, preserving the verified User overlays and its exact final approval sentence. Keep task inputs and this installer out of the description. Do not modify other Bots' descriptions as part of this installation.
+If this Bot has no editable description field, which is normal for a personal Bot, save the exact description text as ROLE.md in this Bot's verified instance folder, record its sha256, and remember its permanent rules and that path; wherever this prompt says saved description or profile, read ROLE.md. Apply the complete canonical Root Agent description to this existing Bot, preserving the verified User overlays and its exact final approval sentence. Keep task inputs and this installer out of the description. Do not modify other Bots' descriptions as part of this installation.
 
 A cut-off save is failed setup. Do not truncate text to fit an assumed 6000-character limit, silently remove safeguards, or claim that a local file is an installed profile/skill.
 

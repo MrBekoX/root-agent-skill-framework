@@ -363,6 +363,58 @@ def main() -> int:
             ok(label)
 
 
+    # Platform features checked against official guidance on 28 December 2026.
+    must_contain(
+        "skills/roster-management.md",
+        "### Applying and verifying a role",
+        "roles apply without a description field",
+    )
+    must_contain(
+        "skills/roster-management.md",
+        "memory alone is never proof of the full text",
+        "memory is not a role readback",
+    )
+    must_contain(
+        "templates/specialist-description.md",
+        "keep this exact role text as ROLE.md",
+        "Specialist keeps ROLE.md",
+    )
+    must_contain(
+        "templates/lead-description.md",
+        "keep this exact role text as ROLE.md",
+        "Lead keeps ROLE.md",
+    )
+    must_contain(
+        "skills/blocker-escalation.md",
+        "It is neither consent nor refusal.",
+        "expired approval is not consent",
+    )
+    must_contain(
+        "skills/portfolio-status.md",
+        "A check-in is read-only.",
+        "primary Bot check-in is read-only",
+    )
+    must_contain(
+        "skills/portfolio-status.md",
+        "Do not create a routine on Root Agent to refresh it.",
+        "status page adds no Root routine",
+    )
+    must_contain(
+        "skills/getting-started.md",
+        "Only the user can change these settings",
+        "platform settings stay with the user",
+    )
+    must_contain(
+        "skills/bind-routine-via-owner.md",
+        "one non-matching event does not",
+        "event trigger is tested both ways",
+    )
+    must_contain(
+        "skills/route-and-dispatch.md",
+        "is not that evidence and not an independent review",
+        "cloud agent report is not evidence or review",
+    )
+
     # Criteria 1-5 read the installed sources. The phrases are needles, not a second copy of the rules.
     must_contain(
         "skills/lead-handoff.md",
