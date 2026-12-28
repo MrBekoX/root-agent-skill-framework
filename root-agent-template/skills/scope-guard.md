@@ -2,7 +2,7 @@
 
 ## When to use
 
-Use when a request is larger than one bounded delivery, when the user says "all of it", "everything" or gives no ordering, before any dispatch or handoff that needs an effort budget, when an owner or Lead proposes additional work, when an effort limit is reached, and when a new request arrives while accepted work is still open. It sets the accepted cut and the effort bound; work-control carries them in the queue and route-and-dispatch or lead-handoff carries them into each assignment.
+Root Agent only. Use when a request is larger than one bounded delivery, when the user says "all of it", "everything" or gives no ordering, before any dispatch or handoff that needs an effort budget, when an owner or Lead proposes additional work, when an effort limit is reached, and when a new request arrives while accepted work is still open. It sets the accepted cut and the effort bound; work-control carries them in the queue and route-and-dispatch or lead-handoff carries them into each assignment.
 
 ## Required inputs and access
 

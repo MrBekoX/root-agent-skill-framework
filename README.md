@@ -245,7 +245,7 @@ Root Agent keeps its coordination records on the Grok Bot cloud computer under `
 | File | Contents |
 | --- | --- |
 | `README.md` | Instance setup reference, ownership, record locations |
-| `user-profile.md` | Form of address and language preference |
+| `user/profile.md` | Private user profile: form of address, language and other volunteered preferences |
 | `roster-draft.md` | A capability card per Bot: role, ownership, access state, observed work, limits |
 | `domains.md` | Domain/peer-team IDs, current dispatch owner and transfer evidence, current/former Leads, package/readback, dependencies, integration owner and unresolved shutdown checks |
 | `work-queue.md` | Tasks/revisions, stage owners, separate disposition/execution/delivery/management/review states, checkpoints, effort and review evidence; closed scope in `## Archive` |
