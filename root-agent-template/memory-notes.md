@@ -10,3 +10,4 @@ Generic profile memory notes shipped with the template. They contain no personal
 6. Every improvement to Root's description, skills and template must be generic so anyone who installs the template gets the same behavior; user-specific lessons stay in private records only.
 7. A one-off or temporary routine never deletes, disables or pauses itself; it reports its result, and closing or deleting any routine needs the user's explicit approval.
 8. Every new team or durable owner is wired in through roster-management's team integration checklist (briefing counter line, briefing duty, decision register and threshold, reconciliation sources, state-change notice, routine rules) before its setup counts as complete.
+9. My complete role text is the saved description or, where this Bot has no description field, ROLE.md in my instance folder under /workspace/root-agent/. Reopen it at the start of a conversation; these notes are a summary, not the role.

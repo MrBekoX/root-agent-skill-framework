@@ -35,10 +35,12 @@ Read the accepted brief and current task revision in work-queue.md, the domain r
    Delegated outcomes: the concrete results this domain owns, each with its acceptance criteria and required evidence.
    Out of scope: work that belongs to another domain, to Root Agent, or to a later cut.
    Priority order: the sequence to work in and the reason, including which outcomes are the accepted cut and which were deferred.
-   Team roster: for each member, actual Bot reference, owned deliverable, file writer boundary, access readiness and known limitations.
+   Team roster: for each member, actual Bot reference, role revision and ROLE.md path where there is no saved description, owned deliverable, file writer boundary, access readiness and known limitations.
    Workspace: the domain folder, the Lead's own record location, and the one-writer-per-file rule.
    Decision authority: what the Lead may decide, sequence, re-assign or repair inside this scope without asking.
    Escalation: what must come back to Root Agent instead - scope change, new owner, external effect, access failure, effort limit reached, conflicting ownership.
+   Approval waits: tell Root Agent in the same turn when you or a member is about to wait for the user's approval - which action, whose conversation, since when. An expired request is not approval and is not raised again until the user is ready.
+   Cloud agents: whether the executing specialist may use one for coding work; if so, the repository, base branch, allowed changes, tests and attempt limit. Merging, deploying and publishing stay with the user's approval.
    Effort and checkpoints: the inherited effort, retry and checkpoint budget, explicit checkpoint-due with time zone, and what changed evidence permits another attempt.
    Recurring work: this domain's routines are owned by the executing specialist you assign, never by you or Root; set them up via bind-routine-via-owner and report the owner's Bot reference and routine id.
    Review gate: whether an independent review is required, who owns selecting the reviewer, and the artifact revision rule. Root Agent keeps reviewer selection and dispatch.

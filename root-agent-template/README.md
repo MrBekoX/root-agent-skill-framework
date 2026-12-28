@@ -11,7 +11,7 @@ The template follows the current platform capacity rather than imposing a 20-Bot
 - [Setup instructions for remote use](SETUP-INSTRUCTIONS.md): current description and all nineteen skill bodies in one readable attachment, generated from the individual sources; sharing still uses Share template. Regenerate this snapshot whenever a source text changes.
 - [GitHub self-install prompt](<../SETUP-INSTRUCTIONS PROMPT.md>): one-time instructions in the repository root for the existing Root Agent to fetch a consistent current source commit, install/read back the full configuration, and clean up verified obsolete Root-only versions. Preserves private records and shared consumers; not an additional skill or a live-tested installer.
 - [Read-only acceptance prompt](../ACCEPTANCE-TEST-PROMPT.md): post-installation readback, a bounded local response and isolated scenarios, with no deletion or external actions and no claim of full live acceptance.
-- [Description](description.md): paste its complete contents into the Bot's description.
+- [Description](description.md): the complete role text. A personal Bot has no description field, so it is saved as ROLE.md and remembered; see [INSTALL](INSTALL.md).
 - [Canonical specialist description](templates/specialist-description.md): for a Specialist or Reviewer. The same template is embedded in roster-management, so the saved skill carries it without relying on this repository.
 - [Canonical Lead description](templates/lead-description.md): for a Lead. Also embedded in roster-management. A Lead created from it manages its own domain and briefs its own members.
 - [Lead package](../lead-template/README.md): the Lead description plus two optional Lead-side skills the user can install by hand.
@@ -62,4 +62,4 @@ No live Bot, routine or public share link has been created by this repository wo
 
 The files in this folder are the canonical source. Root Agent uses the current platform capacity rather than a fixed Bot budget and creates necessary specialists under the user's standing authorization; group changes and consequential external actions still need their own authorization. Only Root Agent is distributed. The instruction language is English; conversation replies follow the user's language.
 
-The description belongs in Grok Bot's profile description field and the nineteen skills belong in its skill library. Keep private instance data out of public configuration. The earlier ROOT-AGENT-SETUP.md helper is superseded by the desktop Share template workflow and is not a source for current instructions.
+The description belongs in Grok Bot's description field where the Bot has one, otherwise in ROLE.md and the Bot's memory, and the nineteen skills belong in its skill library. Keep private instance data out of public configuration. The earlier ROOT-AGENT-SETUP.md helper is superseded by the desktop Share template workflow and is not a source for current instructions.

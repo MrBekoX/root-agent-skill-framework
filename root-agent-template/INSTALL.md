@@ -4,9 +4,18 @@ The user shares the configured Bot through the desktop app's **Share template** 
 
 For remote-control convenience, [SETUP-INSTRUCTIONS.md](SETUP-INSTRUCTIONS.md) contains the current description and all nineteen skill bodies in one attachment. Give it to the intended Bot and ask it to configure that Bot, save/enable the nineteen skills and verify the results. This is a written setup request, not a native import format. A Windows `D:` path refers to the user's local computer, so the Bot needs permitted local-computer access to read that path; otherwise attach the file through the composer. [Local computer access](https://docs.x.ai/grok-bot/computer-and-apps), [file attachments](https://docs.x.ai/grok-bot/files-and-results).
 
-## 1. Set the description
+## 1. Give the Bot its role
 
-Open the intended Bot's profile, set its name to **Root Agent**, and paste the full contents of [description.md](description.md) into Description. Save and reopen it to verify that all text is present. A truncated host save is a failed setup. Do not shorten a skill body to fit a host limit, and do not keep a shortened variant beside the full text. If the Bot already exists, use it rather than creating a duplicate. [Create and manage Bots](https://docs.x.ai/grok-bot/bots).
+Name the intended Bot **Root Agent**. How it receives [description.md](description.md) depends on the Bot, checked against the [official guide](https://docs.grok.com/grok-bot/bots) on 28 December 2026:
+
+- **Personal Bot (the usual case).** Personal Bots no longer have a description or a Bot settings page; lasting rules are given in chat and kept in the Bot's memory. Attach description.md, or the combined [SETUP-INSTRUCTIONS.md](SETUP-INSTRUCTIONS.md), in the Bot's own chat and send:
+
+  > This is your permanent role as Root Agent. Save the exact description text as ROLE.md in your own folder under /workspace/root-agent/, remember its permanent rules and where the file is, and reopen it at the start of each conversation. Then read it back: tell me the file's sha256, your role, what you do not do, and the last line word for word.
+
+  Compare the sha256 with the source file. Memory is not proof that the full text was kept; ROLE.md is the text to compare against.
+- **Team Bot.** Its owner or a Manager can still edit a description under About. Paste the full contents there, save and reopen it.
+
+Bots created by Root Agent get their roles the same way; roster-management holds the procedure. Whether a personal Bot follows a role of this length reliably from ROLE.md and memory is **NOT VERIFIED** on a live Bot. Verify that all text is present. A truncated host save is a failed setup. Do not shorten a skill body to fit a host limit, and do not keep a shortened variant beside the full text. If the Bot already exists, use it rather than creating a duplicate. [Create and manage Bots](https://docs.x.ai/grok-bot/bots).
 
 ## 2. Save and enable the skills
 
@@ -19,6 +28,13 @@ On desktop, request a saved skill by name in an authorized task, for example: "U
 For a real team task, Root Agent verifies the Lead before creating members with its actual coordinator reference; the changing roster travels in the handoff, not the permanent Lead profile. Root Agent retains every independent-review assignment, including a Reviewer in a domain group. Existing unrelated roles are preserved. The optional [Lead-side skills](../lead-template/README.md) can be installed through supported library/availability controls; no cross-Bot registration capability is assumed, and the canonical Lead description contains the required behavior without them. Standing creation and internal handoff authority comes from the installed description and current owner's instructions, never the publisher's private approvals. Do not pre-create a team or activate monitoring during configuration.
 
 Test written methods with safe real tasks and refine them from the results. Before scheduling recurring work, establish a successful task, saved method, second input test and failure/retry behavior. Root Agent delegates recurring execution to its specialist owner. [Use cases](https://docs.x.ai/grok-bot/use-cases).
+
+### Optional platform settings
+
+After setup, Root Agent offers these once; only you can change them. The steps and ready-to-paste texts are in [getting-started](skills/getting-started.md).
+
+- **Primary Bot:** choose Root Agent as your primary Bot so that the Bot that checks in with you is also the one that coordinates. [How check-ins work](https://docs.grok.com/grok-bot/initiative).
+- **Ask first rules:** add the six rules for sending, publishing, deleting, buying, production and account changes. They apply to all your Bots. [Auto Review](https://docs.grok.com/grok-bot/approvals-security-and-privacy).
 
 ## 3. Share the configured Bot
 

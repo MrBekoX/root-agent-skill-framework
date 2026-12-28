@@ -37,6 +37,7 @@ Read the accepted briefs, your instance's work-queue.md, decisions.md, dispatch-
     | Execution | queued/ready, active with current evidence, blocked, unknown, pause-requested/paused, cancel-requested/cancelled |
     | Delivery | not-required, not-dispatched, dispatch-pending, sent, acknowledged, unverified |
     | Domain management | root-managed, handoff-pending, lead-managed |
+    | Approval | none, approval-waiting (with time raised and expected expiry), approval-expired, approved, declined |
     | Review | not-required, review-pending, review-blocked, changes-requested, passed for an exact artifact and criteria revision |
 
     A task in drafting, clarifying or re-lock-pending has no newly ready stage for its unlocked scope. A send does not set execution active, a review pass completes only review, and a partial deliverable completes neither the parent task nor a required independent review. Ask quality-review for the proportionate review before important closure. Use portfolio-status for a cross-task view, result-relay to carry a verified deliverable, and user-report for one task's status and closure.

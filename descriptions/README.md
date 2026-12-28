@@ -1,6 +1,6 @@
 # descriptions
 
-Versioned copies of the Bot descriptions (system prompts). Each file contains only the description text. No heading or notes are added inside it, so the file can be pasted as-is, in one piece, into Grok Bot's **Edit Profile → Description** field. Notes are kept in this file.
+Versioned copies of the Bot descriptions (system prompts). Each file contains only the description text. No heading or notes are added inside it, so the file can be used as-is, in one piece: pasted into the description of a Team Bot, or given to a personal Bot, which has no description field, as its ROLE.md ([how](../root-agent-template/INSTALL.md)). Notes are kept in this file.
 
 | Bot | File | Source | Version | Last line |
 | --- | --- | --- | --- | --- |
