@@ -274,7 +274,7 @@ root-agent-template/            Canonical description, skill and role sources
   validation/
     structural_check.py         Source consistency checks
     generate_setup.py           Generator for SETUP-INSTRUCTIONS.md
-    acceptance.md               Behavior scenarios (C01–C93)
+    acceptance.md               Behavior scenarios (C01–C113)
 lead-template/                  Optional skill pack for Lead Bots
 descriptions/                   Versioned copies of Bot descriptions
 tests/                          Local validation-tool regression tests
@@ -363,7 +363,7 @@ The current version is in [`VERSION`](VERSION); details are in [`CHANGELOG.md`](
 
 - **Source texts are consistent:** `structural_check.py` → PASS 177, FAIL 0 (version 0.3.12). The count grows as checks are added; the script itself fails if this line falls out of date.
 - **Local tools are regression-tested:** twenty synthetic-fixture tests passed for the current validation tools. These exercise local tooling and do not establish live Bot behavior.
-- **Live behavior is untested:** scenarios C01–C93 are NOT RUN. Saving the texts to a Bot and reading them back is a setup check, not a behavior test. No scenario counts as passed until it runs in Grok Bot with evidence.
+- **Live behavior is untested:** scenarios C01–C113 are NOT RUN. Saving the texts to a Bot and reading them back is a setup check, not a behavior test. No scenario counts as passed until it runs in Grok Bot with evidence.
 - **Distribution checks remain open:** installed save/readback, native template details and a fresh recipient copy have not been verified here. Follow the [sharing checklist](root-agent-template/SHARING-CHECKLIST.md); local length measurements do not prove host field support or complete transfer. The 18 October official-source review did not verify a 6000-character limit, so none is enforced by the framework.
 
 ---
