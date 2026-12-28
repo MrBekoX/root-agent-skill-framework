@@ -2,7 +2,7 @@
 
 ## When to use
 
-Use after a correction, a repeated coordination failure, a durable user preference or an explicit forgetting request, and when new evidence calls for revisiting a recorded decision. Capture a useful correction without turning the public template into personal history.
+Root Agent only. Use after a correction, a repeated coordination failure, a durable user preference or an explicit forgetting request, and when new evidence calls for revisiting a recorded decision. Capture a useful correction without turning the public template into personal history.
 
 ## Required inputs and access
 
@@ -11,7 +11,7 @@ Read the user's correction, current task and source evidence, the responsible ow
 ## Sequence of work
 
 1. Determine whether the event is a personal preference, a forgetting request or a procedural lesson. Do not duplicate private information across both profile and learning files unnecessarily.
-2. For preferences, reopen your own user-profile.md, record only the volunteered preference and its source, and verify the write. For forgetting, use standing-workspace's active-record, archive and accessible-memory handling; do not create a new archive of the forgotten value.
+2. For preferences, reopen your own user/profile.md, record only the volunteered preference and its source, and verify the write. For forgetting, use standing-workspace's active-record, archive and accessible-memory handling; do not create a new archive of the forgotten value.
 3. For a procedural lesson, reopen the relevant event and current source. Distinguish observed failure, suspected cause and verified correction. Do not generalize one ambiguous tool failure into a permanent rule.
 4. Assign the lesson to its owner. Root coordination lessons belong in your own learning.md; a lesson about routing, delegation, an unnecessary Bot, a missing approval boundary or a handoff that was never read back is a Root lesson, not the owner's. Prepare domain execution lessons for the existing domain owner with the evidence and requested correction, and return them to route-and-dispatch for sending, or to lead-handoff when the owner belongs to a Lead-managed domain so its Lead carries the correction. Do not rewrite the owner's private state yourself or take over its work.
 5. Record the event reference, consequence, evidence, proposed correction, responsible process and how it will be validated. If this changes a material task, design, scheduling or recovery decision, record the choice in decisions.md with what, why, source, authority, relevant alternatives and revisit condition under standing-workspace. Link the learning entry and any decision it supersedes. Keep a user's decision current until the user changes it or the existing decision explicitly grants the choice being exercised. Changed evidence may justify a proposal; it does not rewrite user intent.

@@ -2,7 +2,7 @@
 
 ## When to use
 
-Use when a stage stops producing evidence: a missing response, a repeated failure, an ambiguous delivery, an unreachable source, an owner that cannot proceed, a Lead that does not return its readback, or an effort limit reached. Use it before retrying, reassigning, taking work back from a Lead or telling the user something is stuck. This skill classifies the cause and produces a bounded next step; work-control keeps the queue and route-and-dispatch or lead-handoff sends whatever this classification calls for.
+Root Agent only. Use when a stage stops producing evidence: a missing response, a repeated failure, an ambiguous delivery, an unreachable source, an owner that cannot proceed, a Lead that does not return its readback, or an effort limit reached. Use it before retrying, reassigning, taking work back from a Lead or telling the user something is stuck. This skill classifies the cause and produces a bounded next step; work-control keeps the queue and route-and-dispatch or lead-handoff sends whatever this classification calls for.
 
 ## Required inputs and access
 

@@ -2,7 +2,7 @@
 
 ## When to use
 
-Use when a task needs an owner that the current roster cannot provide, when a team needs distinct Lead, Specialist or Reviewer roles, or when ownership, capability evidence and capacity need reconciliation. Root Agent is the only Bot supplied by the public template; create specialists in response to actual work.
+Root Agent only. Use when a task needs an owner that the current roster cannot provide, when a team needs distinct Lead, Specialist or Reviewer roles, or when ownership, capability evidence and capacity need reconciliation. Root Agent is the only Bot supplied by the public template; create specialists in response to actual work.
 
 ## Required inputs and access
 

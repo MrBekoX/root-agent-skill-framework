@@ -2,7 +2,7 @@
 
 ## When to use
 
-Use when a group, team, Bot-owned domain or task is deleted or cancelled, including test tasks: close it, stop tracking it, and delete its box files safely. (User overlay — preserved verbatim through canonical framework updates. Applies to test tasks too.) work-control step 15 closes the record; this skill also removes the closed work's own files.
+Root Agent only. Use when a group, team, Bot-owned domain or task is deleted or cancelled, including test tasks: close it, stop tracking it, and delete its box files safely. (User overlay — preserved verbatim through canonical framework updates. Applies to test tasks too.) work-control step 15 closes the record; this skill also removes the closed work's own files.
 
 ## Required inputs and access
 
