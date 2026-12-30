@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import importlib.util
 import io
+import json
 from contextlib import redirect_stderr
 import os
 from pathlib import Path
@@ -119,6 +120,24 @@ class SourceContracts(unittest.TestCase):
             with self.subTest(sample_class=sample[:4]):
                 self.assertTrue(check.hygiene_hits(sample))
         self.assertEqual(check.hygiene_hits("Use /workspace/<domain-slug>/ and the current task."), [])
+
+    def test_update_feed_rejects_incomplete_or_early_entries(self):
+        source = json.loads((REPO / "root-agent-template/updates/latest.json").read_text(encoding="utf-8"))
+        self.assertEqual(check.feed_problems(REPO), [])
+        changes = [{"schema": 2}, {"commit": "main"}, {"version": "99.0.0"}, {"ask_first": "no"},
+                   {"summary": " "}, {"files": source["files"][1:]},
+                   {"files": [{**source["files"][0], "sha256": "short"}, *source["files"][1:]]},
+                   {"files": [{**source["files"][0], "path": "../x"}, *source["files"][1:]]}]
+        with temporary_directory() as folder:
+            repo = Path(folder)
+            feed = repo / "root-agent-template/updates/latest.json"
+            feed.parent.mkdir(parents=True)
+            (repo / "VERSION").write_text((REPO / "VERSION").read_text(encoding="utf-8"), encoding="utf-8")
+            for change in changes:
+                feed.write_text(json.dumps({**source, **change}), encoding="utf-8")
+                self.assertTrue(check.feed_problems(repo), change)
+            feed.write_text("not json", encoding="utf-8")
+            self.assertTrue(check.feed_problems(repo))
 
     def test_registry_accepts_single_quotes_and_rejects_invalid_lists(self):
         with temporary_directory() as temporary:

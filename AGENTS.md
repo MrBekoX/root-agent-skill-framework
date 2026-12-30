@@ -4,7 +4,7 @@ Rules for people and AI agents changing this repository. `AGENTS.md` and `CLAUDE
 
 ## What this repository is
 
-Source texts for **Root Agent**, a coordinator Bot for Grok Bot: its profile description, nineteen skills, canonical Lead and Specialist descriptions, and two validation scripts. This is a prompt and skill engineering project, not an application. The texts are pasted into Grok Bot or given to a Bot as a setup attachment. Nothing in this repository runs a live Bot.
+Source texts for **Root Agent**, a coordinator Bot for Grok Bot: its profile description, twenty skills, canonical Lead and Specialist descriptions, and three maintenance scripts. This is a prompt and skill engineering project, not an application. The texts are pasted into Grok Bot or given to a Bot as a setup attachment. Nothing in this repository runs a live Bot.
 
 ## The model the texts must preserve
 
@@ -20,10 +20,11 @@ Source texts for **Root Agent**, a coordinator Bot for Grok Bot: its profile des
 ```text
 root-agent-template/     Everything that goes to Grok Bot (canonical source)
   description.md         Root Agent profile description
-  skills/                Nineteen skill bodies
+  skills/                Twenty skill bodies
   templates/             Canonical Lead and Specialist descriptions
   SETUP-INSTRUCTIONS.md  Generated; never edit by hand
-  validation/            structural_check.py, generate_setup.py, acceptance.md
+  validation/            structural_check.py, generate_setup.py, generate_update_feed.py, acceptance.md
+  updates/latest.json    Generated; the feed installed Bots read daily
 lead-template/           Optional skills for Lead Bots, installed by hand
 descriptions/            Paste-ready copies of Bot descriptions
 ```
@@ -56,7 +57,7 @@ descriptions/            Paste-ready copies of Bot descriptions
 
 ## Public payload hygiene
 
-Texts that go to a Bot (`description.md`, `skills/`, `templates/`) must not contain credentials, API keys, tokens, verification codes, personal names, email addresses, absolute local paths, internal URLs, customer data or real task history. `structural_check.py` enforces part of this; reviewers check the rest.
+Texts that go to a Bot (`description.md`, `skills/`, `templates/`) must not contain credentials, API keys, tokens, verification codes, personal names, email addresses, absolute local paths, internal URLs, customer data or real task history. The one absolute URL allowed is the public update source in `framework-update.md`. `structural_check.py` enforces part of this; reviewers check the rest.
 
 ## Validation
 
@@ -68,7 +69,9 @@ python validation/structural_check.py   # must report 0 FAIL
 
 ## Versions
 
-- `VERSION` holds the current version. Every release adds a matching dated entry at the top of `CHANGELOG.md`, newest first; `structural_check.py` fails when they differ.
+- `VERSION` holds the current version. Every release adds a matching dated entry at the top of `CHANGELOG.md`, newest first; `structural_check.py` fails when they differ. The entry starts with a one-paragraph summary; installed Bots show it to their users.
+- **Shipping is a separate step.** Installed Root Agents update themselves from `root-agent-template/updates/latest.json` on `main`. After the release commit is merged and tagged, try it on one Bot, then run `python validation/generate_update_feed.py v<version>` and merge the result together with the new pins. That merge reaches every installed Bot within a day. Add `--ask-first` when a version changes approval boundaries or needs a user decision.
+- To withdraw a bad version, publish a fixed higher version. Bots never downgrade.
 
 ## Changing behavior
 

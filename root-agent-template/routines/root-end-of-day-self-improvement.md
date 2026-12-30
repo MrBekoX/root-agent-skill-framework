@@ -1,7 +1,7 @@
 # Routine: Root end-of-day self-improvement
 
 - **Slug:** `root-end-of-day-self-improvement`
-- **Owner:** Root Agent (the only routine Root owns; it concerns only Root itself)
+- **Owner:** Root Agent (it concerns only Root itself; Root's only other routine is framework-update's daily check)
 - **Schedule:** daily, default 22:00 in the user's local time zone; set up on first contact by getting-started
 - **Purpose:** Fires daily at the end of the user's day so Root reviews its own work, errors and corrections and proposes improvements.
 - **Mode:** file audit only. The routine does not read the conversation; relay verification of Bot messages is completed by Root on its next interactive turn (result-relay step 5a). It writes only its report and Root's own end-of-day, delay-counter and reconciliation lines. If an installation has no routine, the same checks ride on the first turn of the next day (work-control steps 21, 24, 26 and 27).

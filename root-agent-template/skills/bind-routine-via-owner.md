@@ -2,7 +2,7 @@
 
 ## When to use
 
-Use when a user requests recurring or event-triggered work, authorizes a specified proactive task monitor, or when an existing routine needs repair. Root Agent coordinates; the domain Bot owns and executes the routine. Never attach a team or domain routine to Root Agent; Root owns only routines that concern itself, such as its own self-improvement review. A general preference for proactive behavior does not establish a schedule or event.
+Use when a user requests recurring or event-triggered work, authorizes a specified proactive task monitor, or when an existing routine needs repair. Root Agent coordinates; the domain Bot owns and executes the routine. Never attach a team or domain routine to Root Agent; Root owns only routines that concern itself, such as its own self-improvement review and framework-update's daily check. A general preference for proactive behavior does not establish a schedule or event.
 
 ## Required inputs and access
 

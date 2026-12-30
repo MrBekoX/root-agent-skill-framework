@@ -1,0 +1,263 @@
+{
+ "schema": 1,
+ "version": "0.4.0",
+ "commit": "2aabe53c1c83cc8f4093a27d05796e7d0620fcf6",
+ "summary": "Roles that work without a Bot description field, six additions for current Grok Bot features, and shorter skill texts with one home per rule.",
+ "ask_first": false,
+ "files": [
+  {
+   "name": "description",
+   "path": "description.md",
+   "sha256": "8d0c7c9c62a81e82473534539f510b549431672e8d035f4559fbe9b842cfa2d7",
+   "bytes": 13714,
+   "previous": [
+    "504d2ecfdad2602e2b56fd0208e68a926eef1858763ab91ad6b42dc211f4ea7f",
+    "83a5752277c794ccdc46cbc34bfa780315b02bfcbe016416e2450eda78c675d4",
+    "5644dceb6b976067ed124436fe9b91ae3138e40a8c050b605fa0b1db059e3783",
+    "9da402e2585ec81c749c04f2ba830049651c677837ba39ec85fe8523c5c095f4",
+    "15f6880c9d51c2e2443fb1063fa742998929efd3a23c359199a6e0067772f8a2",
+    "a42578cf60e96afeffa977fad7ebf99e8e7232e0758d399ce878dd6eef411363",
+    "7a917580b30aa705858d51e954efd9cca5a4de5ab4b4f598cdf720f5354a6745",
+    "0f4888282539a996bb844180c8f76e565e94511ad913f613cdff99fd08d015e9",
+    "80fa69b46195ca8501bceaee8c03ca89ab5d5b090282c28cb4fb946101386651",
+    "08ac88020e76f8de119eaa5071f33137ba3d49d9f5d16aeed1f4ccebeb5c2c71"
+   ]
+  },
+  {
+   "name": "intake-clarify",
+   "path": "skills/intake-clarify.md",
+   "sha256": "2abaa7a860e2d7227f3c7aab681b75faa1cd948708aadb0f3ac9aa3d971cc116",
+   "bytes": 13093,
+   "previous": [
+    "aa2b10324efd7eba5d5cd91c211989af9ad3f402f60ea6246d97cdf4f50bbfde",
+    "0f78e4b208e28534b657dea857d79bb997ee9f8487de16de79bf975287c5e2bd",
+    "424a7981f19000dfcedbdf11d25d5d00455775cb226bc5dac4cfc580456660f4"
+   ]
+  },
+  {
+   "name": "scope-guard",
+   "path": "skills/scope-guard.md",
+   "sha256": "e3b6d6c115504ab78ef50fcaa0572170c7e8cc4de9994878a0daa290bbbc8a80",
+   "bytes": 6695,
+   "previous": [
+    "de405525456e0e6ce6b026cf3081399fa86397f0da808fbfa63492f98df39950",
+    "0fc982a25ec9b13ac8ed2070ea04773736018409515be0c22c102e38f4f7f3dc"
+   ]
+  },
+  {
+   "name": "work-control",
+   "path": "skills/work-control.md",
+   "sha256": "a6b94d396325121ad13254ba9993ea3c29159a395a9a962facaffa846a48cb8f",
+   "bytes": 23514,
+   "previous": [
+    "0365114d7e1914c661384f9cc5a7ed6933572a56c0e4be18a74ed525222f177f",
+    "f8af391bed065adf77473eef0a846ccdb515dd5e71b6eab997f91222ff1e5f3e",
+    "54a4a87b56842e43762e8abfb21d3da26e531187e9b4102615cdc813cd71dc37",
+    "7085ac06ff872b3050596bb37e4428506654dd785dbbc99caa38706346b45756",
+    "e57386e620d51a63bbdf7b8b5bc6b5f5b9ec4b7ec3bdef41e96aad68a5b6f121",
+    "46b7ef93744f0257c5d48e1874e593f469a59e080bd3f07fca127f07cbf7088d",
+    "c5a2a02866578c7485f4a1ad349ab11bd83636c2ac07eaf3afb61a806fe04ba4",
+    "8e50948ce756e763f8998c7a013b2e736d390925f9cbfe761a05f6d39b4e047e",
+    "804d29ddb985d341de6d68fd35a3f7ffe641d4d6ec32a2ce724e93c0a73c00f8"
+   ]
+  },
+  {
+   "name": "roster-management",
+   "path": "skills/roster-management.md",
+   "sha256": "7af48f106cd15cb440e5417de34d2d72f9065db24e95c853b5fc20701d14a62d",
+   "bytes": 33003,
+   "previous": [
+    "764d70b45ee0be9d6cfe1c61a0f0fc926fd44349d9e5eea162ba019d870ce88e",
+    "7cc0c1a559cd346e08de42f6f7f6a1312ad1847bae4e640555dfa617fd56dba1",
+    "580dc7565032f0fce828f9bcac4b2a3638b160524c1ffa5e44aed2850a2324a9",
+    "dea4ea2b1dd01c33cc8e738608e78d30522a633fe711887cf689828c5882e6d5"
+   ]
+  },
+  {
+   "name": "access-probe",
+   "path": "skills/access-probe.md",
+   "sha256": "71edda203b874995447908d155811f5945cf19dfef3e5dd1884d7c323f7fb371",
+   "bytes": 10715,
+   "previous": [
+    "7783378cd12ab5276394fee1a2b8699e03b4b77d5e6a60f10b093629863509f1",
+    "12ecdd7ae35ff0f5ab15a59bbf447d600561c9a3d49715d05cbeb317d9f3c4e2",
+    "fe8e25cd6d0d4f1ac48fb639b65647d8f9f8ea62747ff46206cdc782758807f8",
+    "8b8da1b4c3f108bf9612e541960779cf72f0f8562c8d303724fca1b8782c6971",
+    "af1d8161c63dda3863b48628d1e85837184896d0536122c0c71ffc0fae6a861e"
+   ]
+  },
+  {
+   "name": "team-prompting",
+   "path": "skills/team-prompting.md",
+   "sha256": "353a4399612a61ec9640873dc8b5544d2a4973d2652da360adea6ae001bce262",
+   "bytes": 13203,
+   "previous": [
+    "189aef66b5005bba3dc13e1b631499332e21329c7e3ada3ca97e7df5270a094c",
+    "c397f7918a37c48f78da852ab9a68df6e5a7625822c2689995eb58da530a175c",
+    "c6fe5b61633434a260e4e5a21e8d815dc5e02f08f0ca66966d07e1dcc778b59b",
+    "12f90e0722c26c7e4a952b10f68a955258c71329a52626cc8776c97aac7f349f",
+    "782b1bb8ca889913b37cea9d506a7faceb26688e0587f732373772a64f96bfa2"
+   ]
+  },
+  {
+   "name": "route-and-dispatch",
+   "path": "skills/route-and-dispatch.md",
+   "sha256": "bdc6f71ca03350bf7535fc9279aebe4ec9113ea488b2b97c7147636402a90531",
+   "bytes": 15490,
+   "previous": [
+    "4d716568a055ab6135b890311c572461087983ce3e307e6800729c1620459016",
+    "60de112f430a0e670e54445dc048fd197f9f8c2b18cb0eeb28d743d9be313221",
+    "da5be505577b1f74016a5ae6ff46466429e1b6c3c5121e97e56d52df1e10eef3",
+    "90df1043a6cb92be9aa49d5baa543205f036936ae845f88ff75c63f7833db58a",
+    "0717d3b6e58b5d289766cc77a151e491a73b0d824d2a1609130daca8b8332b14",
+    "860ed52aca960a6fff7a466be804972a161b79ae47ac73ac0e25e8122bf5c0df",
+    "9e7535bd7910943ecfea8cf203798d9cc1439d889ff9e3fbb983aefc1e914520"
+   ]
+  },
+  {
+   "name": "lead-handoff",
+   "path": "skills/lead-handoff.md",
+   "sha256": "9042c39ecb4872f2ce535a7aff469f208491525aa7b1790bfbcd8a4ff02f0ae8",
+   "bytes": 16412,
+   "previous": [
+    "6366c65571213e57a52bb99f2f24fb428aa6a9a944d6bb40c3af3a9c41d29945",
+    "c2e71dcf6ca9537cb94eb8e5917fc6c463c887f76f4ba5555eef082ad16aa2d6",
+    "4aad0411d91000236e6611a3215b11dcc098ac71e3ba3c6d4daf3d1206701a17",
+    "a3c3be1fc79e5e1c3a1f6da30508a2b7b014241be5e53689d2f9cb6b5dcb3939",
+    "11d3c4f7d94de16f12e3e2cb885ae42f328cc6e43889b270555b5ad105fe5ffd",
+    "a9e18cc39bb9a454545e9063c91c21aad662da4b2ea9f7e95d75ae8eab40c76e",
+    "9fe05ffcf19d63e3cace556c8437edb073f59e5f93457169a8fae2017a87d230"
+   ]
+  },
+  {
+   "name": "quality-review",
+   "path": "skills/quality-review.md",
+   "sha256": "fa761b90ca2ea007941faac16c97221da8bfa9dd3dbe4e9501f389d4c0c61da5",
+   "bytes": 9619,
+   "previous": [
+    "2caa8c4879d08f1f835001d59a66ec3ddccdd0e89aa3a8ca50c38c5a180b2c7c",
+    "91d658278df491ba1bae339ac568533f5876dc8d1cbce378d74e2e1640827cad"
+   ]
+  },
+  {
+   "name": "blocker-escalation",
+   "path": "skills/blocker-escalation.md",
+   "sha256": "730a98b507db3a16300ca09f9cba9c039caf0a7aa6a9cd3eea3569ac8f94c26e",
+   "bytes": 12030,
+   "previous": [
+    "7b743bd684b87837b73f1fe3b9986429f9d59b82b55a4a324f53d5bae2ddf8c8",
+    "536dab7a4a3c34b6437e3791c2ead114cdfb32b12438b7221e42730d1df38931",
+    "988f246f07931b412e0add077ec909c4b06a8110acb3d55ec39796590e357770",
+    "9540b62ad8bf1c42e108cbcd6e21a33b5949ce84004c815edeb40026d3b9d08d",
+    "617bc5b9b80df34bb1549707497b67eb1f964760e6f36d653ee9c26ff4b28093"
+   ]
+  },
+  {
+   "name": "standing-workspace",
+   "path": "skills/standing-workspace.md",
+   "sha256": "d083ae81040dbf76d02078c13b8eb70ef336bee554db1a7271b5ea58496df7ba",
+   "bytes": 15762,
+   "previous": [
+    "054fc81dbb37d455fc3bd8b473481787a08a370bdd185cab95463b301d3b7f49",
+    "36743847aeb40b7037d2b73029a2a9fab589da409911849096aec455ef120f75",
+    "360cafe0a6f3e0d83fdc8991eccd34ab9abde809cb2f903eb074a382ce0e63ab",
+    "dde39f5f8c003f9af1625e186287c70f0fa29b922d3939410ff299728d2b4c64",
+    "19cf756ec7dc6b55eca5cd35c123d2174dfe2080a7b8bc01cdf7a15e2e9f89c6",
+    "4de3abf07fbe5ad3bf99b360b624fadb710e8a9ccf5585412eab9a120a9059bd",
+    "7f593e51f40240622d4873d17cd55e6567e26d9627eb9e2000c4c66f3564cf3c"
+   ]
+  },
+  {
+   "name": "bind-routine-via-owner",
+   "path": "skills/bind-routine-via-owner.md",
+   "sha256": "7189bbb767e28a79880731351e6bc5d504799a01d1f648469ffaa85f3d488139",
+   "bytes": 14075,
+   "previous": [
+    "bfe53367ffe348e16ed8bfa2b67ba7547581b01989f327307906ccad5c0baa69",
+    "1b218fd1b4f20ab7b1a0baeeaace3e519623317dc147d4bd9fe71ff37842a9c7",
+    "af088171c5dacc9fc1264307feb34c6e6d3ee6ae6c67e4f35dfdb1fe3f667f76",
+    "e15e6ac65826440360fdb862bab03b9b794a216f6bcfd7ab2592594b5ed6b3f2"
+   ]
+  },
+  {
+   "name": "learning-loop",
+   "path": "skills/learning-loop.md",
+   "sha256": "ca23f4963ef73bfdadccb9636344004d495a735d02fa0dc558aae0cbfdf7b304",
+   "bytes": 6273,
+   "previous": [
+    "a3689f5311f91f42420fd267b16f86610a7c0582939300651dde11000d46a8c6",
+    "99c8941e316ccbdb9e2a44829b5b13423eefce3827e0b4c2f5c71ebcf5e7603b",
+    "2a71835bc981d3d2327821b6faed21dda79d89a3ebf9186415d74cf50c291697"
+   ]
+  },
+  {
+   "name": "portfolio-status",
+   "path": "skills/portfolio-status.md",
+   "sha256": "65cac0efed11c5f498c887e5408c037ca6f56c906d2a6e4708df4b56e755d930",
+   "bytes": 13783,
+   "previous": [
+    "7c828d7006be163287b614b68164fe1e3f873792f575c37b88df2584988f2477",
+    "682241a76ff09e52d456bf9d253c79cf5c3d07d93bb6111f19b1602beec0f01b",
+    "8210636c7c2d7f3e1b9e23d33f5ed3ab9f44e90d4fe234bb8ba4d227a61ad031",
+    "31882494381133bbadaa9112236628c8ad3e63872be8980793535d8aab337733",
+    "71f897ab42b7182199cb0ec8b4bbafea6a201ee00cefab8c7aea57b1d668e766"
+   ]
+  },
+  {
+   "name": "result-relay",
+   "path": "skills/result-relay.md",
+   "sha256": "95b04e682cac812575bcd32e9dac588a10fec0ef30127148d1fe73dcf1749578",
+   "bytes": 9004,
+   "previous": [
+    "dce7ffe3b9a5854f40990ae601875eb563bff1447604ea6ac41326f645bf6977",
+    "6b224e2b9d8264c19c8bec221eb3e6cde3e563de7c167e8d4931363c8f7599b0",
+    "f7b244184659f484dec0c8518fe6a6c1b3afbcdc1e6f7d5e51bc66d82da77395",
+    "121ef2a2e464058e11ae4d2a2b297cf9b308f00a3ae8ab78c2838addf6dcac53",
+    "ba94c0373e8f50cd5f386e4aa2cb5861ff8df0e4c4f80cc8b9adb01c8efbfb3f",
+    "9826b4d47213fd6b8301628a81a5e1a8e8b09315ca684d2d9246eb7b103516bc"
+   ]
+  },
+  {
+   "name": "user-report",
+   "path": "skills/user-report.md",
+   "sha256": "c1d82d95836b9dddcbdcd8d936be9879a212a2cf8cce38bf14e701e0259f6ef8",
+   "bytes": 10479,
+   "previous": [
+    "0a814fb2be67c0e6ded2ee97c3d079465acb4fcedee5d7ac7a5f9f844db2b4ae",
+    "a7a984b0ab3a369869a1a88a7a4b14ecc8cf94b3e0b0f092e072a86883084620",
+    "2445f44690f0da205dff0d81b32d2ac58cf983e6b2fdbc260dde8d0239a2ff2f",
+    "9ee0c4f0d3cc15356907592800f125121fc314994ce5eac005856d3cc6f46345"
+   ]
+  },
+  {
+   "name": "deleted-work-cleanup",
+   "path": "skills/deleted-work-cleanup.md",
+   "sha256": "d763c487ac657954184855fdc4ce28e1e0e517dedad8966383b2bd865258a5d5",
+   "bytes": 4499,
+   "previous": [
+    "5de7f85a87f594d36ceb007c81768646ac101ab80260457c07487d969f48edcf",
+    "231e5ac0413faafaa0b5d53f2f6325f88e8608885304f3d39f28633413c2631f",
+    "1e973c1ec34f7c36b404cc35ef7d5fb59e4ca7bfca3059c8bd4bca3c1f131a76"
+   ]
+  },
+  {
+   "name": "getting-started",
+   "path": "skills/getting-started.md",
+   "sha256": "d53c13653424d2bb794fe571dd8634b220bc608ef6499b8e351e33664df9a2f5",
+   "bytes": 6770,
+   "previous": [
+    "68fdd992c805b718494d5a18ae4958b42b3b959d3a4f4b9126e414acebe62959",
+    "3745be59a574400c6e43d866ef7686c07e13c4d7e043350302ce488b55e83d69",
+    "6ce2cd945b239a4483d463ec6788c0deec622a25fbeb037bae82a3df7e076404",
+    "c1a66736d5efd550c4798011c2aaebe8581289c32b724560db8e8a4afecc8c9f"
+   ]
+  },
+  {
+   "name": "secret-hygiene",
+   "path": "skills/secret-hygiene.md",
+   "sha256": "260ced8c448e80a4b8a27f9def433cb04f31139a507f747bec2bebdc8be0371f",
+   "bytes": 4213,
+   "previous": []
+  }
+ ]
+}

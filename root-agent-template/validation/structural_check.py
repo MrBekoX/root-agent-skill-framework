@@ -1,13 +1,14 @@
 # -*- coding: utf-8 -*-
 """Structural checks against shipped Root Agent source texts (not live Grok Bot).
 
-Reads description.md, SETUP-INSTRUCTIONS.md, the nineteen skills, the canonical
+Reads description.md, SETUP-INSTRUCTIONS.md, the twenty skills, the canonical
 Lead and specialist descriptions, the repository docs (skill lists, counts, links,
 VERSION/CHANGELOG) and the behavioral case table. Does not call Grok Bot and does
 not simulate the C-numbered behavioral cases.
 """
 from __future__ import annotations
 
+import json
 import os
 import pathlib
 import posixpath
@@ -47,6 +48,7 @@ SKILLS = [
     "deleted-work-cleanup",
     "getting-started",
     "secret-hygiene",
+    "framework-update",
 ]
 RESOLUTION_FIRST = "Recipient resolution (identical text in route-and-dispatch and lead-handoff)"
 RESOLUTION_LAST = "Never send the same work unit through both."
@@ -108,6 +110,10 @@ def recipient_block(src: bytes) -> bytes | None:
     return src[start:end + len(last)] if end > start else None
 
 
+# The one public address a payload may carry, and only in the skill that updates from it.
+UPDATE_SOURCE = "https://raw.githubusercontent.com/MrBekoX/root-agent-skill-framework/"
+UPDATE_SKILL = "framework-update"
+
 HYGIENE_PATTERNS = [
     (r"AKIA[0-9A-Z]{16}", "AWS key"),
     (r"sk-[A-Za-z0-9_-]{20,}", "sk- token"),
@@ -125,6 +131,40 @@ HYGIENE_PATTERNS = [
 def hygiene_hits(src: str) -> list[str]:
     # Return classes, never the matched private values.
     return [label for pattern, label in HYGIENE_PATTERNS if re.search(pattern, src)]
+
+
+def version_key(text: str) -> tuple[int, ...]:
+    return tuple(int(part) for part in text.split("."))
+
+
+def feed_problems(repo: pathlib.Path) -> list[str]:
+    """Check the shape of the update feed; hashes are produced from git by its generator."""
+    try:
+        feed = json.loads((repo / "root-agent-template" / "updates" / "latest.json").read_text(encoding="utf-8"))
+        problems = []
+        if feed["schema"] != 1:
+            problems.append("schema is not 1")
+        if not re.fullmatch(r"[0-9a-f]{40}", feed["commit"]):
+            problems.append("commit is not a full SHA")
+        if not isinstance(feed["ask_first"], bool) or not feed["summary"].strip():
+            problems.append("ask_first or summary is invalid")
+        current = version_key((repo / "VERSION").read_text(encoding="utf-8").strip())
+        if version_key(feed["version"]) > current:
+            problems.append("version is ahead of VERSION")
+        names = [item["name"] for item in feed["files"]]
+        if len(names) != len(set(names)) or "description" not in names:
+            problems.append("file names are duplicated or the description is missing")
+        if version_key(feed["version"]) == current and set(names) != {"description", *SKILLS}:
+            problems.append("files differ from the SKILLS list")
+        for item in feed["files"]:
+            path = "description.md" if item["name"] == "description" else f"skills/{item['name']}.md"
+            hashes = [item["sha256"], *item["previous"]]
+            if (item["path"] != path or item["bytes"] <= 0 or len(hashes) != len(set(hashes))
+                    or not all(re.fullmatch(r"[0-9a-f]{64}", h) for h in hashes)):
+                problems.append(f"invalid entry {item['name']}")
+        return problems
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
+        return [f"unreadable: {type(exc).__name__}"]
 
 
 def repository_inventory(repo: pathlib.Path) -> tuple[list[pathlib.Path], set[str]]:
@@ -319,7 +359,10 @@ def main() -> int:
 
     _payload_paths = [ROOT / "description.md", *_skill_paths,
                       *sorted((ROOT / "templates").glob("*.md")), ROOT.parent / "descriptions" / "root-agent.md"]
-    payload = "\n".join(p.read_text(encoding="utf-8") for p in _payload_paths)
+    _update_skill = ROOT / "skills" / f"{UPDATE_SKILL}.md"
+    payload = "\n".join(
+        p.read_text(encoding="utf-8").replace(UPDATE_SOURCE, "") if p == _update_skill
+        else p.read_text(encoding="utf-8") for p in _payload_paths)
     for pat, label in HYGIENE_PATTERNS:
         if re.search(pat, payload):
             fail(f"payload hygiene hit: {label}")
@@ -701,6 +744,13 @@ def main() -> int:
         else:
             ok(f"{_rel} has no fixed-headcount sizing wording")
 
+    # The update feed that installed Bots read must be complete and never ahead of the source.
+    _problems = feed_problems(REPO)
+    if _problems:
+        fail(f"updates/latest.json: {_problems}")
+    else:
+        ok("update feed is well formed, complete and not ahead of VERSION")
+
     # VERSION matches the newest CHANGELOG entry, and entries run newest first.
     _version = (REPO / "VERSION").read_text(encoding="utf-8").strip()
     _changelog = (REPO / "CHANGELOG.md").read_text(encoding="utf-8")
@@ -776,6 +826,7 @@ def main() -> int:
         "skills/blocker-escalation.md": ("11. Missing briefings", "12. Briefing delay counter", "work-control step 25"),
         "skills/bind-routine-via-owner.md": ("16. One-off and temporary routines", "fired, awaiting closure decision"),
         "skills/roster-management.md": ("11. Team integration checklist",),
+        "skills/framework-update.md": (UPDATE_SOURCE, "One mismatch, short file, error or redirect", "removes or loosens an approval boundary", "No readable backup means no update", "word for word", "An expired approval is not consent", "never delete, disable or pause this routine yourself", "turn automatic updates off"),
         "skills/learning-loop.md": ("9. Before a release", "team integration checklist"),
         "skills/access-probe.md": ("11. Repeated rate limits",),
         "skills/route-and-dispatch.md": ("`sent (delivery unverified)`",),
