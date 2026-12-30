@@ -8,9 +8,9 @@ This is my one-time installation request, not a permanent description or a new s
 
 - Repository: https://github.com/MrBekoX/root-agent-skill-framework
 - Source branch: `main`. Resolve its current full commit SHA once at the beginning; use that exact commit for every source file in this run.
-- Read the target version from `VERSION` at that commit. The source version when this prompt was prepared was **0.4.0**; do not install an older version. A newer version must be read and validated from the same resolved commit, not mixed with cached bodies.
+- Read the target version from `VERSION` at that commit. The source version when this prompt was prepared was **0.5.0**; do not install an older version. A newer version must be read and validated from the same resolved commit, not mixed with cached bodies.
 - Compare the target with any verified installed version/commit. An older target or inconsistent version evidence blocks a silent downgrade; report the mismatch instead of falling back to an old release.
-- Required payload: `root-agent-template/description.md` and every Root skill registered in `root-agent-template/validation/structural_check.py` and present in `root-agent-template/skills/`. Derive the actual names/count from those sources; do not guess them from memory. Version 0.4.0 contains nineteen Root skills.
+- Required payload: `root-agent-template/description.md` and every Root skill registered in `root-agent-template/validation/structural_check.py` and present in `root-agent-template/skills/`. Derive the actual names/count from those sources; do not guess them from memory. Version 0.5.0 contains twenty Root skills.
 - `root-agent-template/SETUP-INSTRUCTIONS.md` is the generated description-and-skills attachment. Its complete fenced bodies must match the individual canonical sources. Preserve both role descriptions embedded in roster-management and the identical recipient-resolution blocks.
 - Read `root-agent-template/INSTALL.md` for setup context. Optional `lead-template/` skills are for Leads; do not install them on Root or create Leads merely to install this framework.
 
@@ -18,7 +18,7 @@ This is my one-time installation request, not a permanent description or a new s
 
 I authorize updating this Bot's own Root Agent configuration, fetching the public sources into its verified cloud workspace, and removing only verified obsolete Root Agent installation artifacts after the new installation passes readback. Reuse this scoped authority; do not ask again for general permission to upgrade.
 
-This does not authorize deleting Bots, conversations, personal memory, task history, work queues, decisions, domain artifacts, unrelated skills, shared definitions still needed by another Bot/routine, or GitHub repositories/branches/tags/history. Do not connect new accounts, spend money, activate routines, publish/update a template, send external messages, or change other Bots' profiles. Respect platform approval controls. If deletion needs a card, present the exact current list in **this Bot's own conversation**; no Bot may approve it for me.
+This does not authorize deleting Bots, conversations, personal memory, task history, work queues, decisions, domain artifacts, unrelated skills, shared definitions still needed by another Bot/routine, or GitHub repositories/branches/tags/history. Do not connect new accounts, spend money, activate routines other than framework-update's own daily check, publish/update a template, send external messages, or change other Bots' profiles. This request turns on automatic framework updates for this Bot unless I have turned them off. Respect platform approval controls. If deletion needs a card, present the exact current list in **this Bot's own conversation**; no Bot may approve it for me.
 
 ## 1. Verify this instance and the supported controls
 
@@ -62,13 +62,15 @@ A cut-off save is failed setup. Do not truncate text to fit an assumed 6000-char
 
 ## 6. Read back and verify the installation
 
-Reopen the **actual saved profile and every saved skill**. Compare full bodies with the staged commit, accounting explicitly for preserved User overlays. Confirm the exact required skill set is available to this Bot, embedded descriptions/forms are intact, no obsolete shortened variant is being used instead, and no Root-owned routine was created.
+Reopen the **actual saved profile and every saved skill**. Compare full bodies with the staged commit, accounting explicitly for preserved User overlays. Confirm the exact required skill set is available to this Bot, embedded descriptions/forms are intact, no obsolete shortened variant is being used instead, and no Root-owned routine was created other than framework-update's daily check.
 
-If a pre-existing Root-owned routine remains, report it as an unresolved ownership issue; do not silently enable, rebind or delete it, or call the Bot fully ready while that issue remains.
+Root's end-of-day self-improvement routine and framework-update's daily check concern only Root and belong to it. If any other pre-existing Root-owned routine remains, report it as an unresolved ownership issue; do not silently enable, rebind or delete it, or call the Bot fully ready while that issue remains.
 
 Record per-item identity, target revision/content evidence, full-readback result and actual availability. A successful save response, a profile name, a skill-name list, or a local source hash alone does not prove full installed contents. If output is paginated or truncated, obtain the complete readback before marking it verified.
 
 If any item fails, mark the installation incomplete, identify the exact failing item, and retain the temporary rollback material and old definitions. Do not delete the previous installation or claim completion. On interruption, inspect actual saved state and the existing install-run manifest before resuming; an ambiguous save is not a reason to create duplicate definitions.
+
+After the complete readback, open the saved framework-update skill and do its one-time setup: write the update record with this version, commit and the per-item hashes, complete one check, and create or repair the single daily routine. If the time zone is unknown, ask me for it. If this part fails, the installation itself stays verified; report automatic updates as not active, with the reason.
 
 ## 7. Remove verified obsolete versions only after success
 
@@ -87,6 +89,7 @@ Return a summary in the user's language, normally 5–10 lines, and a compact pe
 - Actual Bot identity; source repository, full commit SHA and installed version.
 - Source checks performed, their real results and any NOT RUN checks.
 - Description full-readback result and User overlay preservation.
+- Automatic updates: active with the routine's next run time, off, or not active with the reason.
 - Required skill count; each actual definition's saved/read-back/available state.
 - Old definitions/directories actually removed, with list evidence; retained/shared/blocked items and reasons.
 - Final status: installation verified/incomplete, cleanup complete/partial/blocked, and the concrete remaining action if any.

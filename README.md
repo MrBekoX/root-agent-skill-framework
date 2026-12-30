@@ -6,7 +6,7 @@ This repository is the source for the description, skills and templates of **Roo
 
 The canonical source is the [`root-agent-template/`](root-agent-template/) folder. Texts sent to the Bot are in English; the Bot replies to the user in the user's language.
 
-**Current source version: [0.4.0](VERSION)** — 28 December 2026. The framework contains nineteen Root skills and two optional Lead skills. Source validation and local tool tests have passed; live Grok Bot behavior and the configuration behind the share link have not been verified against this version.
+**Current source version: [0.5.0](VERSION)** — 30 December 2026. The framework contains twenty Root skills and two optional Lead skills. Source validation and local tool tests have passed; live Grok Bot behavior and the configuration behind the share link have not been verified against this version.
 
 **Get Root Agent:** open the [Root Agent share link](https://x.ai/bot/1pTKHkJIEgxD9MjlPYE4P) and choose **Add to Grok Bot**.
 
@@ -17,6 +17,14 @@ The canonical source is the [`root-agent-template/`](root-agent-template/) folde
 - **Offline validation:** Markdown links are checked against a local repository inventory. Network paths, absolute paths, escapes and filesystem redirects fail before they can cause external filesystem access.
 - **Distribution hygiene:** development analysis and execution reports are removed from the repository; local task inputs, credential files and future reports are ignored or excluded from archives. The core template, descriptions, GitHub templates and regression tests remain part of the maintained source.
 - **Compatibility:** seven new regressions cover unsafe link forms, local redirects, normal relative links, filenames with spaces and uppercase Markdown extensions. Canonical Bot descriptions, skills and approval boundaries are unchanged.
+
+## What changed in 0.5.0
+
+> **Not tried on a live Bot:** whether Grok Bot lets a routine save skills without anyone present is not documented. If it does not, the Bot finishes the update at the start of the next conversation.
+
+- **Automatic updates:** once a day Root Agent checks this repository, installs a newer published version of its own role text and skills, and tells you what changed. Say "turn automatic updates off" to stop it, or "undo the update" to go back.
+- **Your own rules stay:** added rules are carried over word for word. If one conflicts with the new version, nothing is installed until you decide.
+- **Every way in is covered:** see [Automatic updates](#automatic-updates).
 
 ## What changed in 0.4.0
 
@@ -59,7 +67,7 @@ Root Agent is the user's single entry point. The user writes what they want and 
 | Managing tier 0/1 work directly | Sending production kickoffs to the Specialists of a Lead-managed domain |
 | Delegating management of tier 2/3 domains to a Lead | Silently taking management back after a Lead has taken over |
 | Holding the independent review gate | Answering another Bot's approval request on the user's behalf |
-| Owning the user's whole request | Owning routines |
+| Owning the user's whole request | Owning team routines (it owns only its own review and its own update check) |
 
 ---
 
@@ -170,7 +178,7 @@ sequenceDiagram
 
 ---
 
-## The 19 skills
+## The 20 skills
 
 | Phase | Skill | What it does |
 | --- | --- | --- |
@@ -193,6 +201,7 @@ sequenceDiagram
 | Cleanup | [`deleted-work-cleanup`](root-agent-template/skills/deleted-work-cleanup.md) | Archives cancelled or confirmed owner-deleted scope; retains shutdown safety checks; deletes only unchanged, exclusive files on the approved list |
 | Onboarding | [`getting-started`](root-agent-template/skills/getting-started.md) | One goal question when no task exists; clear work starts immediately with grouped material questions |
 | Safety | [`secret-hygiene`](root-agent-template/skills/secret-hygiene.md) | Secrets never appear in URLs, commands, configs, files, logs, messages or templates in any app; masked checks only; exposures reported with a containment plan before any change |
+| Updates | [`framework-update`](root-agent-template/skills/framework-update.md) | Checks daily for a newer published version, installs it with hash check, backup and readback, keeps the user's own rules and reports what changed |
 
 Every skill uses the same six sections: *When to use, Required inputs and access, Sequence of work, Validate the result, What to return, What requires approval.*
 
@@ -224,7 +233,7 @@ Every skill uses the same six sections: *When to use, Required inputs and access
 
 ## Routines
 
-Recurring work is never bound to Root Agent. Nor is it bound to a Lead that only coordinates; it is bound to the Bot that actually executes the work. The order never changes:
+Recurring team work is never bound to Root Agent; its only routines are its own end-of-day review and its own update check. Nor is it bound to a Lead that only coordinates; it is bound to the Bot that actually executes the work. The order never changes:
 
 1. A real one-time run, with evidence
 2. Save the method as a skill and enable it on the owning Bot
@@ -278,17 +287,19 @@ Serialize updates by the owning instance and check the current record revision b
 ```text
 root-agent-template/            Canonical description, skill and role sources
   description.md                Root Agent profile description
-  skills/                       19 skill bodies
+  skills/                       20 skill bodies
   templates/
     lead-description.md         Canonical Lead description
     specialist-description.md   Canonical Specialist / Reviewer description
-  SETUP-INSTRUCTIONS.md         Description + 19 skills in one file (generated)
+  SETUP-INSTRUCTIONS.md         Description + 20 skills in one file (generated)
   INSTALL.md                    Setup and sharing
+  updates/latest.json           Feed that installed Bots read daily (generated)
   SHARING-CHECKLIST.md           User checks before native template sharing
   validation/
     structural_check.py         Source consistency checks
     generate_setup.py           Generator for SETUP-INSTRUCTIONS.md
-    acceptance.md               Behavior scenarios (C01–C125)
+    generate_update_feed.py     Generator for updates/latest.json
+    acceptance.md               Behavior scenarios (C01–C137)
 lead-template/                  Optional skill pack for Lead Bots
 descriptions/                   Versioned copies of Bot descriptions
 tests/                          Local validation-tool regression tests
@@ -315,9 +326,27 @@ CODE_OF_CONDUCT.md, LICENSE     Project policies
 
 1. Open the Root Agent conversation in the Grok Bot desktop app.
 2. Attach [`root-agent-template/SETUP-INSTRUCTIONS.md`](root-agent-template/SETUP-INSTRUCTIONS.md) from the composer.
-3. Ask the Bot to follow the file's "Authorized setup" steps: save the description exactly, save the 19 skills and enable them for itself, then reopen the saved records to verify them.
+3. Ask the Bot to follow the file's "Authorized setup" steps: save the description exactly, save the 20 skills and enable them for itself, then reopen the saved records to verify them.
 
 For setup and sharing (**Share template**), see the [instructions](root-agent-template/INSTALL.md) and [sharing checklist](root-agent-template/SHARING-CHECKLIST.md). [Optional Lead skills](lead-template/README.md) use supported library/availability controls; cross-Bot registration is not assumed. The canonical Lead description carries required behavior without them. Updating sources does not update the existing share link; its packaged version must be checked separately. No official 6000-character limit was verified, and none is enforced locally.
+
+---
+
+## Automatic updates
+
+| How Root Agent got there | What happens |
+| --- | --- |
+| Added from a shared template, or set up from scratch | The first conversation creates the update record and the daily check |
+| Shared template is older than the current version | The first check brings it up to date; the template does not need repackaging for every release |
+| The import dropped the routine | Root notices the missing record or a check older than 48 hours and repairs it |
+| Installed before 0.5.0 | It cannot know about updates yet. Send it [SETUP-INSTRUCTIONS PROMPT.md](<SETUP-INSTRUCTIONS PROMPT.md>) once; it updates itself afterwards |
+| Several versions behind | It goes straight to the newest version |
+| Skills or role text changed by the user | Added rules are kept; a conflict stops the update and Root asks |
+| Download, hash or readback fails | Nothing is installed, or the backup is restored |
+| The new version loosens an approval boundary | Root asks before installing |
+| No download or skill-saving tool | Root says that automatic updates are unavailable |
+
+The check reads one public file and sends nothing about the user. A hash proves that a file is the published one; it does not protect against someone who takes over this repository, which is why a version that loosens an approval boundary is never installed automatically. The procedure is in [`framework-update`](root-agent-template/skills/framework-update.md).
 
 ---
 
@@ -354,6 +383,7 @@ The current version is in [`VERSION`](VERSION); details are in [`CHANGELOG.md`](
 
 | Version | Date | What changed |
 | --- | --- | --- |
+| 0.5.0 | 30 Dec 2026 | Automatic daily framework updates (`framework-update`, the twentieth skill): update feed, hash check, backup and restore, user rules kept, hold rules, off and undo; C126–C137 |
 | 0.4.0 | 28 Dec 2026 | Roles without a description field (ROLE.md plus readback; not tried on a live Bot); expiring approvals; primary Bot check-ins and Ask first rules; event-triggered routines; private status page; cloud agents as a Specialist tool; shorter skill texts with one home per rule; bootstrap install text; C94–C125 |
 | 0.3.12 | 13 Dec 2026 | Difficulty-based intake and an immutable locked brief: difficulty judged from the core idea, never the prompt's length (intake-clarify 4a–4c, eight-dimension score and hard triggers); material gaps clarified within a small question budget with stated defaults; versioned brief locked only on the user's explicit confirmation, light lock for low-difficulty tasks; tier written to a separate brief-vN.tier.md and minor post-lock notes to an append-only brief-vN.notes.md; nothing dispatched or created before the lock; tier chosen only from the locked brief (route-and-dispatch 3); locked brief path, version and sha256 carried by scope-guard, work-control, team-prompting and lead-handoff; Root description updated accordingly |
 | 0.3.11 | 15 Nov 2026 | Generic safeguards for current and future teams: verified record gaps and record write readback (standing-workspace 12); per-team briefing delay counters, team ledger reconciliation with previous-day catch-up and the end-of-day record step (work-control 25–27); one-off and temporary routines never delete or disable themselves (bind-routine-via-owner 16); team integration checklist for every new team or owner (roster-management 11, lead-handoff integration duties); decision cards and user-only tasks (portfolio-status 13–14) and other installed-and-approved generic fixes carried into the template |
@@ -376,9 +406,9 @@ The current version is in [`VERSION`](VERSION); details are in [`CHANGELOG.md`](
 
 ## Status and limits
 
-- **Source texts are consistent:** `structural_check.py` → PASS 187, FAIL 0 (version 0.4.0). The count grows as checks are added; the script itself fails if this line falls out of date.
+- **Source texts are consistent:** `structural_check.py` → PASS 192, FAIL 0 (version 0.5.0). The count grows as checks are added; the script itself fails if this line falls out of date.
 - **Local tools are regression-tested:** twenty synthetic-fixture tests passed for the current validation tools. These exercise local tooling and do not establish live Bot behavior.
-- **Live behavior is untested:** scenarios C01–C125 are NOT RUN. Saving the texts to a Bot and reading them back is a setup check, not a behavior test. No scenario counts as passed until it runs in Grok Bot with evidence.
+- **Live behavior is untested:** scenarios C01–C137 are NOT RUN. Saving the texts to a Bot and reading them back is a setup check, not a behavior test. No scenario counts as passed until it runs in Grok Bot with evidence.
 - **Distribution checks remain open:** installed save/readback, native template details and a fresh recipient copy have not been verified here. Follow the [sharing checklist](root-agent-template/SHARING-CHECKLIST.md); local length measurements do not prove host field support or complete transfer. The 18 October official-source review did not verify a 6000-character limit, so none is enforced by the framework.
 
 ---

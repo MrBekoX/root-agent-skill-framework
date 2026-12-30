@@ -13,6 +13,22 @@ Versions follow [Semantic Versioning](https://semver.org/). The current version 
 - Pinned setup and acceptance prompts re-pointed from v0.3.6 to v0.3.7 at merge commit 1395e9a (tag v0.3.7 resolves to it), with a freshly computed commit-ZIP SHA-256 and the re-measured work-control length.
 - Pinned setup and acceptance prompts re-pointed from v0.3.3 (f8266ee) to v0.3.6 at merge commit 1256636 (tag v0.3.6 resolves to it), with a freshly computed commit-ZIP SHA-256. The prompts forbid the installing Bot from bumping VERSION or moving tags, so the pin is updated here in a separate post-release commit that names an already-existing commit, as in #15. v0.3.4 and v0.3.5 are not used as pin targets because v0.3.6 supersedes them; the work-control body (19,797 code points / 19,813 bytes) is unchanged since v0.3.3.
 
+## [0.5.0] - 2026-12-30
+
+Root Agent now updates itself: once a day it checks for a newer published version, installs it, keeps your own rules and tells you what changed.
+
+**Not tried on a live Bot:** official guidance does not say whether a routine can save skills while nobody is present. If it cannot, the update is finished at the start of the next conversation. Acceptance scenarios C01–C137 stay NOT RUN.
+
+- New skill `framework-update` (the twentieth): daily check, hash verification of every file before the first save, backup, readback, restore on failure, hold rules, undo, off and on. Automatic updating is on by default and announced on first contact.
+- Update feed `root-agent-template/updates/latest.json` and its generator `validation/generate_update_feed.py`. A version reaches installed Bots only when the feed on `main` names it, so merging a release does not ship it by itself. The feed still names 0.4.0 in this change.
+- The feed carries the hashes of earlier published texts, so a Bot can tell an unmodified old skill from one the user changed.
+- description.md: `framework-update` is the one standing exception to asking before each change of Root's own profile or skills. The user overlays are unchanged.
+- getting-started step 4 sets up updates in the first conversation; memory note 10 repairs a missing record or routine.
+- The self-install prompt and the setup attachment set up updates at the end. Both of Root's own routines are no longer reported as an ownership problem.
+- structural_check.py checks the feed and allows one public URL, in `framework-update.md` only.
+- Acceptance definitions C126–C137 (NOT RUN).
+- Installations older than 0.5.0 need the self-install prompt once.
+
 ## [0.4.0] - 2026-12-28
 
 Roles that work without a Bot description field, six additions for current Grok Bot features, and shorter skill texts with one home per rule.
