@@ -70,7 +70,7 @@ python validation/structural_check.py   # must report 0 FAIL
 ## Versions
 
 - `VERSION` holds the current version. Every release adds a matching dated entry at the top of `CHANGELOG.md`, newest first; `structural_check.py` fails when they differ. The entry starts with a one-paragraph summary; installed Bots show it to their users.
-- **Shipping is a separate step.** Installed Root Agents update themselves from `root-agent-template/updates/latest.json` on `main`. After the release commit is merged and tagged, try it on one Bot, then run `python validation/generate_update_feed.py v<version>` and merge the result together with the new pins. That merge reaches every installed Bot within a day. Add `--ask-first` when a version changes approval boundaries or needs a user decision.
+- **Shipping is a separate step.** Installed Root Agents update themselves from `root-agent-template/updates/latest.json` on `main`. After the release commit is merged and tagged, try it on one Bot, then run `python validation/generate_update_feed.py v<version>` and merge the result together with the new pins. That merge reaches every installed Bot within a day. A pull request may carry the release commit and the feed that names it; merge that one with a merge commit, never squash or rebase, or the named commit leaves `main`. Add `--ask-first` when a version changes approval boundaries or needs a user decision.
 - To withdraw a bad version, publish a fixed higher version. Bots never downgrade.
 
 ## Changing behavior

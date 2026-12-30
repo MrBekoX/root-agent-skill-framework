@@ -5,6 +5,7 @@ Versions follow [Semantic Versioning](https://semver.org/). The current version 
 ## Unreleased
 
 ### Repository maintenance
+- v0.5.1 shipped to installed Bots: the update feed and all pins name release commit 513aa9b (#42). The bootstrap manifest has twenty skills with hashes, sizes and URLs recomputed and fetched back, and hands later updates to framework-update. The setup and acceptance prompts carry a fresh commit-ZIP SHA-256, PASS 192 and the twentieth skill; Root's two own routines are no longer reported as an ownership issue. One Bot was upgraded to 0.5.0 in an attended conversation: its owner's report shows the role text and 20/20 skills read back and the daily routine created. An unattended update has not run yet, and C01–C138 stay NOT RUN. A shared bootstrap template that embeds an older manifest or first-run note must be repackaged once.
 - Pins moved to v0.4.0 at merge commit 2aabe53 (#39). The bootstrap install manifest goes from v0.3.12 with all nineteen hashes, sizes and URLs recomputed and fetched back; its superseded-wording section is shortened because the fetched skills now carry the current rule. The setup and acceptance prompts go from v0.3.11 with a fresh commit-ZIP SHA-256, PASS 187 and the re-measured work-control length (23,490 code points / 23,514 bytes), and both now read ROLE.md where a Bot has no description field. VERSION is unchanged. A shared bootstrap template that embeds the older manifest must be repackaged. Not live-tested.
 - Pinned setup and acceptance prompts re-pointed from v0.3.10 to v0.3.11 at merge commit 638bc87 (#30), with a freshly computed commit-ZIP SHA-256 and the re-measured work-control length (25,857 code points / 25,873 bytes; changed by steps 20, 21, 23 and 25–27). The skill count stays nineteen. acceptance.md's nineteen-skill wording and its current 0.3.11 regression header were already in the release; historical notes are left as written.
 - Pinned setup and acceptance prompts re-pointed from v0.3.9 to v0.3.10 at merge commit a7c95bd (#28), with a freshly computed commit-ZIP SHA-256 and the re-measured work-control length (22,153 code points / 22,167 bytes; changed by steps 21–24). The skill count stays nineteen. The setup prompt's per-version summary now attributes `secret-hygiene` to v0.3.8 (it was mislabelled v0.3.9). acceptance.md's current requirement and local-check wording now says nineteen Root skills; historical 0.3.1/0.3.2 notes (including README's "through C82" in the 0.3.2 section) are left as written.
@@ -12,6 +13,15 @@ Versions follow [Semantic Versioning](https://semver.org/). The current version 
 - Pinned setup and acceptance prompts re-pointed from v0.3.7 to v0.3.8 at merge commit 60b9ea8 (tag v0.3.8 resolves to it), with a freshly computed commit-ZIP SHA-256; the skill count and list now include `secret-hygiene` (nineteen skills). The work-control body (19,784 code points / 19,798 bytes) is unchanged since v0.3.7.
 - Pinned setup and acceptance prompts re-pointed from v0.3.6 to v0.3.7 at merge commit 1395e9a (tag v0.3.7 resolves to it), with a freshly computed commit-ZIP SHA-256 and the re-measured work-control length.
 - Pinned setup and acceptance prompts re-pointed from v0.3.3 (f8266ee) to v0.3.6 at merge commit 1256636 (tag v0.3.6 resolves to it), with a freshly computed commit-ZIP SHA-256. The prompts forbid the installing Bot from bumping VERSION or moving tags, so the pin is updated here in a separate post-release commit that names an already-existing commit, as in #15. v0.3.4 and v0.3.5 are not used as pin targets because v0.3.6 supersedes them; the work-control body (19,797 code points / 19,813 bytes) is unchanged since v0.3.3.
+
+## [0.5.1] - 2026-12-30
+
+The daily update check no longer mistakes your own added rules for a damaged or outdated installation.
+
+- framework-update: the update record keeps two hashes per item, the published text and the actual saved text. With one hash, a Bot whose role text carries user rules could report a false hold or reinstall the same version every day. Found by reading the text against the first attended 0.5.0 upgrade report; not observed as a failure.
+- framework-update downloads only the files whose published text changed.
+- generate_update_feed.py also recognizes earlier published texts from the git history, so an untagged version such as 0.5.0 is covered.
+- Acceptance definition C138 (NOT RUN).
 
 ## [0.5.0] - 2026-12-30
 

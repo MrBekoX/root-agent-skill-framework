@@ -5,8 +5,9 @@ Usage: python validation/generate_update_feed.py <release-commit-or-tag> [--ask-
 
 Merging the new feed to main is what ships a version to every installed Bot. Run
 this after the release commit exists, because the feed names that commit. Texts
-are read from git, never from the working tree. Needs the release tags locally
-(git fetch --tags) so that older unmodified texts can be recognized.
+are read from git, never from the working tree. Needs the full history and the
+release tags locally (git fetch --tags) so that older unmodified texts can be
+recognized, including those of a version that was never tagged.
 """
 from __future__ import annotations
 
@@ -52,18 +53,19 @@ def build(revision: str, ask_first: bool) -> dict:
     paths = {"description": "description.md", **{n: f"skills/{n}.md" for n in names}}
     # Not limited to ancestors: some releases were tagged outside main's history.
     tags = git("tag", "--list", "v*", "--sort=version:refname").decode().split()
-    if not tags:
-        raise ValueError("no release tags found; run git fetch --tags first")
+    if not tags or git("rev-parse", "--is-shallow-repository").strip() == b"true":
+        raise ValueError("full history and release tags are required; run git fetch --tags --unshallow")
     files = []
     for name, path in paths.items():
         body = git("show", f"{commit}:{PREFIX}{path}")
         digest = hashlib.sha256(body).hexdigest()
         previous: list[str] = []
-        for tag in tags:
+        history = git("log", "--reverse", "--format=%H", commit, "--", PREFIX + path).decode().split()
+        for old_revision in [*tags, *history]:
             try:
-                old = hashlib.sha256(git("show", f"{tag}:{PREFIX}{path}")).hexdigest()
+                old = hashlib.sha256(git("show", f"{old_revision}:{PREFIX}{path}")).hexdigest()
             except subprocess.CalledProcessError:
-                continue  # the file did not exist in that release
+                continue  # the file did not exist in that revision
             if old != digest and old not in previous:
                 previous.append(old)
         files.append({"name": name, "path": path, "sha256": digest, "bytes": len(body), "previous": previous})
