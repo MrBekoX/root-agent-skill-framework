@@ -8,9 +8,9 @@ This is my one-time installation request, not a permanent description or a new s
 
 - Repository: https://github.com/MrBekoX/root-agent-skill-framework
 - Source branch: `main`. Resolve its current full commit SHA once at the beginning; use that exact commit for every source file in this run.
-- Read the target version from `VERSION` at that commit. The source version when this prompt was prepared was **0.5.0**; do not install an older version. A newer version must be read and validated from the same resolved commit, not mixed with cached bodies.
+- Read the target version from `VERSION` at that commit. The source version when this prompt was prepared was **0.5.1**; do not install an older version. A newer version must be read and validated from the same resolved commit, not mixed with cached bodies.
 - Compare the target with any verified installed version/commit. An older target or inconsistent version evidence blocks a silent downgrade; report the mismatch instead of falling back to an old release.
-- Required payload: `root-agent-template/description.md` and every Root skill registered in `root-agent-template/validation/structural_check.py` and present in `root-agent-template/skills/`. Derive the actual names/count from those sources; do not guess them from memory. Version 0.5.0 contains twenty Root skills.
+- Required payload: `root-agent-template/description.md` and every Root skill registered in `root-agent-template/validation/structural_check.py` and present in `root-agent-template/skills/`. Derive the actual names/count from those sources; do not guess them from memory. Version 0.5.1 contains twenty Root skills.
 - `root-agent-template/SETUP-INSTRUCTIONS.md` is the generated description-and-skills attachment. Its complete fenced bodies must match the individual canonical sources. Preserve both role descriptions embedded in roster-management and the identical recipient-resolution blocks.
 - Read `root-agent-template/INSTALL.md` for setup context. Optional `lead-template/` skills are for Leads; do not install them on Root or create Leads merely to install this framework.
 
@@ -70,7 +70,7 @@ Record per-item identity, target revision/content evidence, full-readback result
 
 If any item fails, mark the installation incomplete, identify the exact failing item, and retain the temporary rollback material and old definitions. Do not delete the previous installation or claim completion. On interruption, inspect actual saved state and the existing install-run manifest before resuming; an ambiguous save is not a reason to create duplicate definitions.
 
-After the complete readback, open the saved framework-update skill and do its one-time setup: write the update record with this version, commit and the per-item hashes, complete one check, and create or repair the single daily routine. If the time zone is unknown, ask me for it. If this part fails, the installation itself stays verified; report automatic updates as not active, with the reason.
+After the complete readback, open the saved framework-update skill and do its one-time setup: write the update record with this version, commit and the published and saved hash of each item, complete one check, and create or repair the single daily routine. If the time zone is unknown, ask me for it. If this part fails, the installation itself stays verified; report automatic updates as not active, with the reason.
 
 ## 7. Remove verified obsolete versions only after success
 

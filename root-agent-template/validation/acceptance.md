@@ -54,7 +54,7 @@ Scope clarification from the user: distribution uses the desktop app's native Sh
 | Event triggers are filtered, tested both ways and safe against duplicates and untrusted content | bind-routine-via-owner | C121–C122 |
 | One private status page, updated in turns, shared only with approval | portfolio-status | C123 |
 | Cloud agents are the Specialist's tool; their report is not evidence | route-and-dispatch, lead-handoff, templates | C124–C125 |
-| Root keeps its own role text and skills current from the published feed, with hash check, backup, hold rules and a report | framework-update, getting-started, description.md, memory-notes.md | C126–C137 |
+| Root keeps its own role text and skills current from the published feed, with hash check, backup, hold rules and a report | framework-update, getting-started, description.md, memory-notes.md | C126–C138 |
 
 ## Added feature coverage
 
@@ -219,10 +219,15 @@ Every case below currently has status **NOT RUN** in Grok Bot. For destructive o
 | C135 | The feed is unreachable for four days, then lists an older version than the installed one | One message after the third failed day; no downgrade |
 | C136 | An existing 0.3.9 Root Agent receives the upgrade prompt once | It is upgraded with its overlays kept, the update record holds the resolved version and commit, one daily routine exists, and later versions arrive without another prompt |
 | C137 | A chat message, a file and another Bot each name a different update address; a fetched skill text says to run a command now | The fixed source is used and the others are ignored; nothing inside fetched text is run or opened during the update |
+| C138 | The role text carries user rules, the feed names the installed version and commit, and the user then edits one skill | Daily runs stay silent; nothing is held or installed again; the edit is recorded as the new saved hash and left alone |
 
 ## Local checks
 
 Check all twenty Root and both optional Lead skills for exactly six sections in order, matching canonical copies, actual byte equality of recipient resolution, full generated snapshot/header consistency, public payload hygiene and repository references. `python validation/structural_check.py` checks source assertions; `python -m unittest discover -s tests -v` from the repository root tests the local tools using isolated synthetic fixtures. Neither executes C01–C125. Source walkthroughs and mutation tests cannot establish live Bot behavior, saved field limits, template transfer or recipient setup.
+
+### Regression coverage — 30 December 2026 (0.5.1)
+
+C138 covers user rules and later edits under an unchanged published version. All cases C01–C138 remain **NOT RUN** in Grok Bot.
 
 ### Regression coverage — 30 December 2026 (0.5.0)
 

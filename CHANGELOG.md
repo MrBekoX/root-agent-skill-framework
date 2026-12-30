@@ -13,6 +13,15 @@ Versions follow [Semantic Versioning](https://semver.org/). The current version 
 - Pinned setup and acceptance prompts re-pointed from v0.3.6 to v0.3.7 at merge commit 1395e9a (tag v0.3.7 resolves to it), with a freshly computed commit-ZIP SHA-256 and the re-measured work-control length.
 - Pinned setup and acceptance prompts re-pointed from v0.3.3 (f8266ee) to v0.3.6 at merge commit 1256636 (tag v0.3.6 resolves to it), with a freshly computed commit-ZIP SHA-256. The prompts forbid the installing Bot from bumping VERSION or moving tags, so the pin is updated here in a separate post-release commit that names an already-existing commit, as in #15. v0.3.4 and v0.3.5 are not used as pin targets because v0.3.6 supersedes them; the work-control body (19,797 code points / 19,813 bytes) is unchanged since v0.3.3.
 
+## [0.5.1] - 2026-12-30
+
+The daily update check no longer mistakes your own added rules for a damaged or outdated installation.
+
+- framework-update: the update record keeps two hashes per item, the published text and the actual saved text. With one hash, a Bot whose role text carries user rules could report a false hold or reinstall the same version every day. Found by reading the text against the first attended 0.5.0 upgrade report; not observed as a failure.
+- framework-update downloads only the files whose published text changed.
+- generate_update_feed.py also recognizes earlier published texts from the git history, so an untagged version such as 0.5.0 is covered.
+- Acceptance definition C138 (NOT RUN).
+
 ## [0.5.0] - 2026-12-30
 
 Root Agent now updates itself: once a day it checks for a newer published version, installs it, keeps your own rules and tells you what changed.
